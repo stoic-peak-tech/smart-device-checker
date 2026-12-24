@@ -1,6 +1,6 @@
 import { readProduct, type PageInfo } from "../core/extract";
 import { updated } from "../core/data";
-import { matchProduct, shortName, type Match } from "../core/match";
+import { matchProduct, notesFor, shortName, type Match } from "../core/match";
 
 // The part after # stays in the browser, so the site is not told which device was looked up.
 const SITE = "https://stoicpeaktech.com/smart-home/device-checker/";
@@ -58,7 +58,7 @@ export function render(match: Match, page: PageInfo | null): Node[] {
         ]),
         el("p", d.summary),
       ];
-      for (const h of d.history) out.push(el("p", `Worth knowing: ${h.text}`));
+      for (const h of notesFor(d, page)) out.push(el("p", `Worth knowing: ${h.text}`));
       if (match.by === "title") out.push(el("p", "Matched by brand and product name. Make sure this is the product you're looking at.", "note"));
       out.push(link("See why, with sources and setup help", `#${d.id}`));
       return out;

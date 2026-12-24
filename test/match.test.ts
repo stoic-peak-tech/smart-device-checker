@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { devices } from "../src/core/data";
-import { matchProduct, shortName, type Match } from "../src/core/match";
+import { matchProduct, notesFor, shortName, type Match } from "../src/core/match";
 import { rules } from "../src/core/rules";
 import listings from "./listings.json";
 
@@ -125,4 +125,37 @@ it("knows which listed devices have pairing help", () => {
   expect(helped("Zooz Z-Wave On Off Switch ZEN71")).toBe(true);
   expect(helped("SONOFF SNZB-02D Zigbee Temperature Sensor")).toBe(true);
   expect(helped("Linear Z-Wave Wall Dimmer WD500Z-1")).toBe(false);
+});
+
+describe("notes that affect only some models", () => {
+  const notes = (title: string, model?: string) => {
+    const m = matchProduct({ title, model });
+    if (m.kind !== "reviewed") throw new Error(`No match for ${title}`);
+    return notesFor(m.device, { title, model }).map((h) => h.models?.[0] ?? "everyone");
+  };
+  const cases: [string, string | undefined, string[]][] = [
+    ["Reolink RLC-410W 4MP WiFi Security Camera", undefined, ["RLC-410W"]],
+    ["Reolink C1 Pro Indoor Security Camera", undefined, ["RLC-410W"]],
+    ["Reolink 4MP Outdoor WiFi Security Camera", "RLC-511W", ["RLC-410W"]],
+    ["Reolink RLC-810A 4K PoE Security Camera", undefined, []],
+    // A different camera with nearly the same name.
+    ["Reolink RLC-511WA 5MP WiFi Security Camera", undefined, []],
+    ["Reolink 4K PoE Security Camera", "RLC-810A", []],
+    // Nothing here says which model it is, so the note stays.
+    ["Reolink 4K PoE Security Camera, IP66, H.265, 256GB", undefined, ["RLC-410W"]],
+    ["Reolink 4K PoE Security Camera", "6522345", ["RLC-410W"]],
+    ["Reolink 4K PoE Security Camera", "B0ABCD1234", ["RLC-410W"]],
+    ["Kasa Smart Plug Mini 15A, EP25P4, 4-Pack", undefined, ["EP25"]],
+    ["Kasa Smart Plug HS103P4, Smart Wi-Fi Outlet", undefined, []],
+    ["TP-Link Tapo C120 2K Security Camera", undefined, ["C200"]],
+    ["TP-Link Tapo C210 Pan Tilt Security Camera", undefined, ["C325WB"]],
+    ["TP-Link Tapo C225 Pan Tilt Security Camera", undefined, []],
+    ["TP-Link Tapo Pan Tilt Security Camera", undefined, ["C200", "C325WB"]],
+    // Account problems affect every model.
+    ["Govee Smart Plug 15A, WiFi Bluetooth Outlet", "H5080", ["everyone"]],
+  ];
+  for (const [title, model, want] of cases) it(`${title} ${model ?? ""}`, () => expect(notes(title, model)).toEqual(want));
+  it("names each model in the note itself", () => {
+    for (const d of devices) for (const h of d.history) for (const m of h.models ?? []) expect(h.text).toContain(m);
+  });
 });
