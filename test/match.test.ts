@@ -30,6 +30,14 @@ describe("accessories and look-alikes stay silent", () => {
     "Tapo Smart Hub with Chime, H100",
     "Eufy Security E340 Floodlight Cam",
     "Ringke Phone Case",
+    "Tapo SolarCam C402 Kit, Battery Security Camera",
+    "Amazon Basics Smart Plug, Works with Alexa Only",
+    "Google Nest Thermostat E",
+    "Wall Plate for Google Nest Thermostat 2020",
+    "Govee Plug-in Night Light",
+    "Kasa Smart Security Camera EC60",
+    "Adapter Plate for Schlage Encode",
+    "Govee Smart Plug with Matter",
     "Wi-Fi Smart Plug Works with Ring, Kasa and Alexa",
   ];
   for (const title of cases) it(title, () => expect(answer(matchProduct({ title }))).toBe(null));
@@ -83,6 +91,17 @@ describe("every entry can be reached from a realistic title", () => {
     "meross-matter-homekit": "meross Matter Smart Plug Mini",
     "meross-wifi": "meross Smart Plug Mini, Works with Alexa",
     "august-wifi-smart-lock": "August Home, Wi-Fi Smart Lock (4th Generation)",
+    "kwikset-halo-wifi": "Kwikset Halo Touch Wi-Fi Fingerprint Smart Lock",
+    "kwikset-halo-select": "Kwikset Halo Select Smart Lock, Wi-Fi or Matter over Thread",
+    "schlage-encode": "Schlage Encode Smart WiFi Deadbolt BE489WB CEN 622",
+    "schlage-encode-plus": "Schlage Encode Plus Smart WiFi Deadbolt BE499WB",
+    "leviton-decora-wifi-2nd-gen": "Leviton Decora Smart Switch, Wi-Fi 2nd Gen, D215S-2RW",
+    "leviton-decora-wifi-1st-gen": "Leviton DW15S-1BZ Decora Smart Wi-Fi 15A Switch",
+    "tapo-cameras": "TP-Link Tapo C120 2K Indoor/Outdoor Wi-Fi Security Camera",
+    "govee-plugs": "Govee Smart Plug 15A, WiFi Bluetooth Outlet",
+    "google-nest-thermostat-2020": "Google Nest Thermostat - Smart Thermostat for Home",
+    "amazon-smart-plug": "Amazon Smart Plug | Works with Alexa",
+    "amazon-basics-matter-plug": "Amazon Basics Smart Plug, Works with Matter",
     "yale-assure-lock-2": "Yale Assure Lock 2 Touchscreen with Wi-Fi",
   };
   for (const d of devices) it(d.id, () => expect(answer(matchProduct({ title: examples[d.id] ?? "" }))).toBe(d.id));

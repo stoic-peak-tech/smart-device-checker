@@ -1,6 +1,6 @@
 {
   "name": "smart-device-checker",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Smart Device Checker: see if a smart home product works offline, how locked in you'd be, and if it works with Home Assistant.",
   "private": true,
   "type": "module",
