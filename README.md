@@ -52,3 +52,7 @@ To try it, open `chrome://extensions`, turn on Developer mode, choose **Load unp
 ## Credits
 
 The Zigbee and Z-Wave lists come from Zigbee2MQTT and Z-Wave JS, both under the MIT license. The notices are in `public/LICENSES.txt` and ship with the extension. Neither project is connected with this one.
+
+## License
+
+This extension is not open source. You can read the code, but all rights are reserved, except for parts that belong to other projects. See `LICENSE`.
