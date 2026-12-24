@@ -9,7 +9,10 @@
     "build": "node scripts/build.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "package": "npm run build && cd dist && zip -r ../smart-device-checker.zip ."
+    "package": "npm run build && cd dist && zip -r ../smart-device-checker.zip .",
+    "build:firefox": "node scripts/build-firefox.mjs",
+    "package:firefox": "npm run build:firefox && cd dist-firefox && zip -r ../smart-device-checker-firefox.zip .",
+    "package:source": "git archive --format=zip --output=smart-device-checker-source.zip HEAD"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.300",
