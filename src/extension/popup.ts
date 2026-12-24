@@ -1,5 +1,5 @@
 import { readProduct, type PageInfo } from "../core/extract";
-import { matchProduct, type Match } from "../core/match";
+import { matchProduct, shortName, type Match } from "../core/match";
 
 // The part after # stays in the browser, so the site is not told which device was looked up.
 const SITE = "https://stoicpeaktech.com/smart-home/device-checker/";
@@ -41,10 +41,12 @@ export function render(match: Match, page: PageInfo | null): Node[] {
   if (!page?.isProduct) {
     return [el("h2", "Open a product page"), el("p", "Go to a smart home product in an online store, then click this button again."), link("Search the full checker")];
   }
+  const looking = el("p", `You're looking at: ${shortName(page)}`, "looking");
   switch (match.kind) {
     case "reviewed": {
       const d = match.device;
       const out: Node[] = [
+        looking,
         el("p", d.brand, "brand"),
         el("h2", d.name),
         answers([
@@ -63,7 +65,7 @@ export function render(match: Match, page: PageInfo | null): Node[] {
     case "listed":
     case "standard": {
       const standard = match.kind === "listed" ? match.item.standard : match.standard;
-      const out: Node[] = [];
+      const out: Node[] = [looking];
       if (match.kind === "listed") out.push(el("p", match.item.brand, "brand"), el("h2", `${match.item.model} ${match.item.description}`));
       else out.push(el("h2", `This looks like a ${standard} device`));
       out.push(

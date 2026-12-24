@@ -32,6 +32,12 @@ function fullTitle(p: Product): string {
   return brand && !squash(title).includes(squash(brand)) ? `${brand} ${title}` : title;
 }
 
+/** A short name for the product on the page, so the shopper can see what was read. */
+export function shortName(p: Product): string {
+  const name = fullTitle(p).replace(/^([\w.& ]{2,20}?) - /, "$1 ").split(/,\s|\s[|–—]\s|\s-\s/)[0]?.trim() ?? "";
+  return name.length > 80 ? `${name.slice(0, 80).replace(/\s+\S*$/, "")}…` : name;
+}
+
 function sharesBrand(brand: string, title: string): boolean {
   const words = new Set(title.toLowerCase().split(/[^\p{L}\p{N}]+/u));
   const first = brand.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);

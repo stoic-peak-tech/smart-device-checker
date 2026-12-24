@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { devices } from "../src/core/data";
-import { matchProduct, type Match } from "../src/core/match";
+import { matchProduct, shortName, type Match } from "../src/core/match";
 import { rules } from "../src/core/rules";
 import listings from "./listings.json";
 
@@ -86,4 +86,14 @@ describe("every entry can be reached from a realistic title", () => {
     "yale-assure-lock-2": "Yale Assure Lock 2 Touchscreen with Wi-Fi",
   };
   for (const d of devices) it(d.id, () => expect(answer(matchProduct({ title: examples[d.id] ?? "" }))).toBe(d.id));
+});
+
+describe("the name shown in the popup", () => {
+  const cases: [string, string | undefined, string][] = [
+    ["Kasa Smart Plug HS103P4, Smart Wi-Fi Outlet, Touch Actuator", "Kasa Smart", "Kasa Smart Plug HS103P4"],
+    ["Google - Nest Learning Thermostat (4th gen) with Nest Temperature Sensor (2nd gen) - Polished Obsidian", "Google", "Google Nest Learning Thermostat (4th gen) with Nest Temperature Sensor (2nd gen)"],
+    ["Smart Thermostat Premium - WiFi", "ecobee", "ecobee Smart Thermostat Premium"],
+  ];
+  for (const [title, brand, want] of cases) it(want, () => expect(shortName({ title, brand })).toBe(want));
+  it("keeps long names short", () => expect(shortName({ title: "word ".repeat(60) }).length).toBeLessThanOrEqual(81));
 });
