@@ -96,19 +96,49 @@ export function render(match: Match, page: PageInfo | null): Node[] {
   }
 }
 
+const GIVE_UP_AFTER = 6000;
+const wait = (ms: number) => new Promise<null>((done) => setTimeout(() => done(null), ms));
+
+/**
+ * Reads the page as soon as the product is there.
+ * Waiting for the whole page can take very long in Firefox, because stores keep loading ads after the product shows.
+ */
+async function readPage(tabId: number): Promise<PageInfo | null> {
+  const end = Date.now() + GIVE_UP_AFTER;
+  let latest: PageInfo | null = null;
+  while (Date.now() < end) {
+    const read = chrome.scripting
+      .executeScript({ target: { tabId }, func: readProduct, injectImmediately: true })
+      .then(([r]) => r?.result ?? null);
+    const page = await Promise.race([read, wait(end - Date.now())]);
+    if (page) latest = page;
+    if (page?.loaded === "complete" || (page?.isProduct && page.loaded === "interactive")) return page;
+    await wait(200);
+  }
+  return latest;
+}
+
 async function init(): Promise<void> {
   let page: PageInfo | null = null;
+  let tooSlow = false;
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (tab?.id !== undefined) {
-      const [result] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readProduct });
-      page = result?.result ?? null;
+      page = await readPage(tab.id);
+      tooSlow = !page?.isProduct && page?.loaded !== "complete";
     }
   } catch {
     // Pages like chrome:// can't be read.
+  }
+  if (tooSlow) {
+    main.replaceChildren(el("h2", "This page is still loading"), el("p", "Wait for it to finish, then click this button again."), link("Search the full checker"));
+    return;
   }
   const day = new Date(`${updated}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   main.replaceChildren(...render(page ? matchProduct(page) : { kind: "none" }, page), el("p", `Device data from ${day}`, "data-date"));
 }
 
-void init();
+init().catch((error: unknown) => {
+  console.error(error);
+  main.replaceChildren(el("h2", "Something went wrong"), el("p", "Close this and try again. If it keeps happening, search the full checker instead."), link("Search the full checker"));
+});

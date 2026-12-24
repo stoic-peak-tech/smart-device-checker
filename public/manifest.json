@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Smart Device Checker",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "See if a smart home product works offline, how locked in you'd be, and if it works with Home Assistant, before you buy.",
   "action": {
     "default_title": "Check this device",

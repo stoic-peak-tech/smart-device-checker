@@ -3,6 +3,8 @@ export interface PageInfo {
   brand: string;
   model: string;
   isProduct: boolean;
+  /** How far the page has loaded when it was read. */
+  loaded: DocumentReadyState;
 }
 
 /** Runs inside the store page, so it must be fully self-contained. It only reads. */
@@ -56,5 +58,6 @@ export function readProduct(): PageInfo {
     brand: labelled(/^brand( name)?$/i) || byline || asText(product?.["brand"]),
     model: labelled(/^(item )?model number$/i) || asText(product?.["model"]) || asText(product?.["mpn"]),
     isProduct,
+    loaded: document.readyState,
   };
 }

@@ -44,14 +44,34 @@ npm install
 npm test
 npm run typecheck
 npm run build      # makes dist/
-npm run package    # makes smart-device-checker.zip
+npm run package    # makes smart-device-checker.zip for Chrome and Edge
 ```
 
-To try it, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`.
+To try it, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`. Edge works the same way at `edge://extensions`.
+
+### Firefox
+
+The Firefox version has the same code. Only the manifest differs. These steps make the exact files in the submitted add-on, in `dist-firefox`:
+
+```sh
+npm ci
+npm run build:firefox
+```
+
+It builds on Linux and macOS with Node 22 or 24 and the npm that comes with it. All build tools come from npm at the versions in `package-lock.json`. The build joins the files in `src` into one `popup.js`. It doesn't shorten or hide the code.
+
+To try it, open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on**, and select `dist-firefox/manifest.json`. It needs Firefox 140 or newer.
+
+To make the two files for Mozilla, commit first, then run:
+
+```sh
+npm run package:firefox   # makes smart-device-checker-firefox.zip
+npm run package:source    # makes smart-device-checker-source.zip
+```
 
 ## Store listing
 
-`store/listing.md` has the text for the Chrome Web Store. The pictures are in `store/screenshots`. To remake them, run `npm run build` and then `python3 store/make-images.py`. It needs Python, Playwright and Chrome.
+`store/listing.md` has the text for the Chrome Web Store. `store/listing-edge.md` and `store/listing-firefox.md` cover the other two. The pictures are in `store/screenshots`. To remake them, run `npm run build` and then `python3 store/make-images.py`. It needs Python, Playwright and Chrome.
 
 ## Credits
 

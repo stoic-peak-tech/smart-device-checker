@@ -77,4 +77,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
     icon = (root / "store/icon.svg").read_text()
     view.set_content(f'<style>{STYLE}</style><div class="tile">{icon}</div>')
     view.screenshot(path=out / "promo-small.png")
+    view.set_viewport_size({"width": 300, "height": 300})
+    view.set_content(f'<style>*{{margin:0}}svg{{width:300px;height:300px;display:block}}</style>{icon}')
+    view.screenshot(path=out / "logo-300.png", omit_background=True)
     plain.close()
