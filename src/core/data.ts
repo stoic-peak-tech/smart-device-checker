@@ -10,7 +10,8 @@ export interface Device {
   verdicts: { offline: string; lock_in: string; home_assistant: string };
   lock_in_points: number;
   summary: string;
-  history: { date: string; text: string; source: string }[];
+  /** `models` is there when the news affects only some models. */
+  history: { date: string; text: string; source: string; models?: string[] }[];
   video_at_home?: { verdict: string; note: string };
 }
 export interface Listed {

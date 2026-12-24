@@ -38,6 +38,25 @@ export function shortName(p: Product): string {
   return name.length > 80 ? `${name.slice(0, 80).replace(/\s+\S*$/, "")}…` : name;
 }
 
+// Water ratings, video formats, Wi-Fi speeds and Amazon's own product codes also mix letters and numbers.
+const ALSO_NOT_A_MODEL = /^(ip\d\d|h26\d|a[cx]\d+|usb\d+|b0[a-z0-9]{8})$/;
+
+/**
+ * The notes worth showing for the product on the page.
+ * A note about certain models is left out only when the page clearly names a different one. If we can't tell, it stays.
+ */
+export function notesFor(device: Device, p: Product): Device["history"] {
+  const text = `${fullTitle(p)} ${p.model ?? ""}`;
+  // Packs add a number on the end, as in EP25P4.
+  const names = (model: string) =>
+    new RegExp(`(^|[^a-z0-9])${model.replace(/[^a-z0-9]+/gi, "[ -]?")}(p\\d+)?($|[^a-z0-9])`, "i").test(text);
+  const namesAModel = text
+    .split(/[\s,()|/]+/)
+    .map(squash)
+    .some((w) => /^[a-z]{1,4}\d{2,4}[a-z0-9]*$/.test(w) && !NOT_A_MODEL.test(w) && !ALSO_NOT_A_MODEL.test(w));
+  return device.history.filter((h) => !h.models || h.models.some(names) || !namesAModel);
+}
+
 function sharesBrand(brand: string, title: string): boolean {
   const words = new Set(title.toLowerCase().split(/[^\p{L}\p{N}]+/u));
   const first = brand.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1);
