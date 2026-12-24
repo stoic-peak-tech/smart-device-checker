@@ -1,0 +1,54 @@
+# Smart Device Checker
+
+A browser extension that answers three questions while you're looking at a smart home product in an online store:
+
+- Does it work offline?
+- How locked in to the company would you be?
+- Does it work with Home Assistant?
+
+Cameras and doorbells also get a fourth: does the video stay at home?
+
+Click the toolbar button on a product page. The answers link to the full checker at https://stoicpeaktech.com/smart-home/device-checker/, which lists the sources.
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). The extension makes no network requests. The device data is built in.
+
+## How it matches a product
+
+The code is in `src/core/match.ts`. It tries these in order:
+
+1. A model number from the page that belongs to a device in the data, when the brand agrees.
+2. The brand plus product words, using the rules in `src/core/rules.ts`.
+3. The words "Zigbee" or "Z-Wave" in the title.
+
+If none fit, it says it isn't sure. A wrong answer is worse than no answer.
+
+`src/core/extract.ts` reads the page. Amazon has its own reader. Other stores are read through the standard product block most of them publish.
+
+## Device data
+
+The website repo is the only place to edit device data. To copy the latest version here:
+
+```sh
+npm run sync-data                               # from the site's main branch
+npm run sync-data -- ../stoicpeaktech-site      # from a local copy
+```
+
+A new entry in `devices.json` needs either a model number or a rule in `rules.ts`, plus an example title in `test/match.test.ts`. The tests fail if one is missing.
+
+## Develop
+
+```sh
+npm install
+npm test
+npm run typecheck
+npm run build      # makes dist/
+npm run package    # makes smart-device-checker.zip
+```
+
+To try it, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`.
+
+## Credits
+
+The Zigbee and Z-Wave lists come from Zigbee2MQTT and Z-Wave JS, both under the MIT license. The notices are in `public/LICENSES.txt` and ship with the extension. Neither project is connected with this one.

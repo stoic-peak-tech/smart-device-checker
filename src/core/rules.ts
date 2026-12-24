@@ -1,0 +1,41 @@
+// How a store listing maps to an entry in devices.json when no model number matches.
+// `brand` must match at the start of the title. `not` keeps out products the entry doesn't cover.
+// Being silent is better than being wrong, so keep these narrow.
+export interface Rule {
+  brand: RegExp;
+  need: RegExp;
+  not?: RegExp;
+}
+
+const CAMERA = /doorbell|\bcam(era)?\b/i;
+const KASA = /^(tp-?link\b.{0,4})?(kasa|tapo)\b/i;
+const NEST = /^(google\b.{0,4})?nest\b/i;
+const NOT_KASA_PLUG = /camera|\bcam\b|doorbell|vacuum|sensor|lock|thermostat|\bhub\b(?! (required|needed))/i;
+
+export const rules: Record<string, Rule> = {
+  "ring-doorbells-cameras": { brand: /^ring\b/i, need: CAMERA },
+  "google-nest-doorbells-cameras": { brand: NEST, need: CAMERA },
+  "google-nest-learning-thermostat-4": { brand: NEST, need: /learning thermostat.*4th/i },
+  "blink-cameras": { brand: /^blink\b/i, need: /doorbell|outdoor|indoor|\bmini\b|\bcam(era)?\b/i, not: /^blink\W+sync module/i },
+  "arlo-cameras": { brand: /^arlo\b/i, need: CAMERA },
+  "wyze-cameras": { brand: /^wyze\b/i, need: CAMERA },
+  "eufy-e340-homebase-3": { brand: /^eufy\b/i, need: /doorbell.*\be340\b|\be340\b.*doorbell/i },
+  "reolink-cameras": { brand: /^reolink\b/i, need: /camera|doorbell|\bnvr\b/i, not: /battery|solar|\b4g\b|\blte\b|argus|altas/i },
+  "ecobee-thermostats": { brand: /^ecobee\b/i, need: /thermostat/i, not: /sensor.*thermostat/i },
+  "honeywell-x8s": { brand: /^honeywell/i, need: /\bx8s\b/i },
+  "honeywell-total-connect-comfort": { brand: /^honeywell/i, need: /total connect|smart color thermostat|wi-?fi 9000|rth9585|rth6580|th9320/i },
+  "tp-link-kasa-tapo-matter": { brand: KASA, need: /matter/i, not: NOT_KASA_PLUG },
+  "tp-link-kasa-tapo": { brand: KASA, need: /plug|outlet|switch|bulb|dimmer|light/i, not: new RegExp(`matter|${NOT_KASA_PLUG.source}`, "i") },
+  "shelly-wifi": { brand: /^shelly\b/i, need: /wi-?fi|relay|plug|switch|dimmer|plus|gen ?[234]/i, not: /z-?wave|\bblu\b/i },
+  "philips-hue-bridge": { brand: /^philips\b.{0,4}hue\b/i, need: /light|bulb|lamp|bridge|strip|kit|lumen/i, not: /secure|camera|doorbell/i },
+  "lutron-caseta": { brand: /^lutron\b/i, need: /cas[eé]ta/i },
+  "lifx-lights": { brand: /^lifx\b/i, need: /light|bulb|lamp|strip|lumen/i, not: /\bswitch\b/i },
+  "wiz-lights": { brand: /^(philips|wiz)\b/i, need: /\bwiz\b/i },
+  "meross-matter-homekit": { brand: /^meross\b/i, need: /matter|homekit|apple home/i, not: /garage|thermostat|sensor|bulb|lamp|light strip/i },
+  "meross-wifi": { brand: /^meross\b/i, need: /plug|outlet|switch|power strip/i, not: /matter|homekit|apple home/i },
+  "august-wifi-smart-lock": { brand: /^august\b/i, need: /wi-?fi smart lock|smart lock.*wi-?fi/i },
+  "sonoff-s31-lite-zb": { brand: /^sonoff\b/i, need: /s31.*(zigbee|\bzb\b)|(zigbee|\bzb\b).*s31/i },
+  "bond-bridge": { brand: /^bond\b/i, need: /bridge/i },
+  "dyson-520": { brand: /^dyson\b/i, need: /\b520\b/ },
+  "yale-assure-lock-2": { brand: /^yale\b/i, need: /assure lock 2/i, not: /z-?wave/i },
+};

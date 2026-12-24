@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { devices } from "../src/core/data";
+import { matchProduct, type Match } from "../src/core/match";
+import { rules } from "../src/core/rules";
+import listings from "./listings.json";
+
+const answer = (m: Match) => (m.kind === "reviewed" ? m.device.id : m.kind === "none" ? null : "std");
+
+describe("real store listings", () => {
+  // expected: an entry id, "std" for a Zigbee or Z-Wave answer, or null when the checker has nothing.
+  for (const { title, expected, ...rest } of listings as { title: string; model?: string; expected: string | null }[]) {
+    it(`${title.slice(0, 80)} -> ${expected}`, () => {
+      expect(answer(matchProduct({ title, ...rest }))).toBe(expected);
+    });
+  }
+});
+
+describe("accessories and look-alikes stay silent", () => {
+  const cases = [
+    "Ring Solar Panel for Battery Doorbell and Cameras",
+    "Ring Rechargeable Quick Release Battery Pack",
+    "Mount for Ring Video Doorbell, Anti-Theft",
+    "Silicone Case for Blink Outdoor 4 Camera",
+    "Blink Outdoor 4 Camera Mount, 3 Pack",
+    "ecobee SmartSensor for ecobee Thermostats, 2 Pack",
+    "Google Nest Temperature Sensor",
+    "Lutron Claro Wallplate for Caseta Switches, 1-Gang",
+    "Aeotec Smart Home Hub, Works as a SmartThings Hub, Z-Wave, Zigbee, Matter Gateway",
+    "Home Assistant Connect ZBT-2 Zigbee and Thread Adapter",
+    "Tapo Smart Hub with Chime, H100",
+    "Eufy Security E340 Floodlight Cam",
+    "Ringke Phone Case",
+    "Wi-Fi Smart Plug Works with Ring, Kasa and Alexa",
+  ];
+  for (const title of cases) it(title, () => expect(answer(matchProduct({ title }))).toBe(null));
+});
+
+describe("details from the page", () => {
+  it("adds the brand when the title leaves it out", () => {
+    expect(answer(matchProduct({ title: "Smart Thermostat Premium", brand: "ecobee" }))).toBe("ecobee-thermostats");
+  });
+  it("uses the model number field", () => {
+    expect(answer(matchProduct({ title: "Connect Smart Deadbolt", brand: "SCHLAGE", model: "BE469ZP CAM 619" }))).toBe("schlage-be469");
+  });
+  it("needs the brand to agree with the model", () => {
+    expect(answer(matchProduct({ title: "Acme Widget S31ZB" }))).toBe(null);
+  });
+  it("handles an empty page", () => {
+    expect(answer(matchProduct({ title: "" }))).toBe(null);
+  });
+});
+
+it("every rule points at a real entry", () => {
+  const ids = new Set(devices.map((d) => d.id));
+  expect(Object.keys(rules).filter((id) => !ids.has(id))).toEqual([]);
+});
+describe("every entry can be reached from a realistic title", () => {
+  const examples: Record<string, string> = {
+    "sonoff-s31-lite-zb": "SONOFF S31 Lite 15A Zigbee Smart Plug ETL Certified, 4-Pack",
+    "schlage-be469": "Schlage BE469ZP CEN 622 Connect Smart Deadbolt with Alarm",
+    "bond-bridge": "BOND Bridge | Works with Alexa, Google Home | Ceiling Fans with Remotes",
+    "govee-lan-lights": "Govee Floor Lamp H6078, RGBIC Wi-Fi Corner Lamp",
+    "eufy-e340-homebase-3": "eufy Security Video Doorbell E340, Dual Cameras",
+    "dyson-520": "Dyson 520 Air Purifier",
+    "trane-xl824": "Trane XL824 Smart Control Thermostat",
+    "ring-doorbells-cameras": "Ring Battery Doorbell Plus",
+    "google-nest-doorbells-cameras": "Google Nest Cam (Outdoor or Indoor, Battery)",
+    "google-nest-learning-thermostat-4": "Google Nest Learning Thermostat (4th Gen)",
+    "blink-cameras": "Blink Mini 2",
+    "arlo-cameras": "Arlo Pro 5S 2K Spotlight Security Camera",
+    "wyze-cameras": "WYZE Cam v4 2.5K",
+    "reolink-cameras": "REOLINK 4K PoE Outdoor Camera RLC-810A",
+    "ecobee-thermostats": "ecobee Smart Thermostat Essential",
+    "honeywell-total-connect-comfort": "Honeywell Home RTH9585WF1004 Wi-Fi Smart Color Thermostat",
+    "honeywell-x8s": "Honeywell Home X8S Smart Thermostat",
+    "tp-link-kasa-tapo-matter": "TP-Link Tapo Matter Smart Plug Mini P125M",
+    "tp-link-kasa-tapo": "Kasa Smart Light Switch HS200",
+    "shelly-wifi": "Shelly 1 Gen4 Smart Relay",
+    "philips-hue-bridge": "Philips Hue White and Color Ambiance A19 Bulb",
+    "lutron-caseta": "Lutron Caséta Diva Smart Dimmer Switch",
+    "lifx-lights": "LIFX Color A19 1100 Lumens Light Bulb",
+    "wiz-lights": "WiZ Connected 60W A19 Color Bulb",
+    "meross-matter-homekit": "meross Matter Smart Plug Mini",
+    "meross-wifi": "meross Smart Plug Mini, Works with Alexa",
+    "august-wifi-smart-lock": "August Home, Wi-Fi Smart Lock (4th Generation)",
+    "yale-assure-lock-2": "Yale Assure Lock 2 Touchscreen with Wi-Fi",
+  };
+  for (const d of devices) it(d.id, () => expect(answer(matchProduct({ title: examples[d.id] ?? "" }))).toBe(d.id));
+});

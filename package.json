@@ -1,0 +1,21 @@
+{
+  "name": "smart-device-checker",
+  "version": "0.1.0",
+  "description": "Smart Device Checker: see if a smart home product works offline, how locked in you'd be, and if it works with Home Assistant.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && cd dist && zip -r ../smart-device-checker.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.300",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2"
+  }
+}

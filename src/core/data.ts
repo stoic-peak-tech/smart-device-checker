@@ -1,0 +1,32 @@
+import devicesJson from "../data/devices.json";
+import indexJson from "../data/device-index.json";
+
+export interface Device {
+  id: string;
+  level: string;
+  brand: string;
+  name: string;
+  models: string[];
+  verdicts: { offline: string; lock_in: string; home_assistant: string };
+  lock_in_points: number;
+  summary: string;
+  history: { date: string; text: string; source: string }[];
+  video_at_home?: { verdict: string; note: string };
+}
+export interface Listed {
+  brand: string;
+  model: string;
+  description: string;
+  standard: "Zigbee" | "Z-Wave";
+}
+
+export const updated: string = devicesJson.updated;
+export const devices = devicesJson.devices as unknown as Device[];
+
+const index = indexJson as unknown as { brands: string[]; items: [number, string, string, 0 | 1][] };
+export const listed: Listed[] = index.items.map(([b, model, description, s]) => ({
+  brand: index.brands[b] ?? "",
+  model,
+  description,
+  standard: s === 1 ? "Z-Wave" : "Zigbee",
+}));
