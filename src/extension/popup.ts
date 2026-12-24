@@ -29,8 +29,8 @@ function answers(rows: [string, string, string?][]): HTMLElement {
   return dl;
 }
 
-function link(label: string, hash = ""): HTMLElement {
-  const a = el("a", label, "more") as HTMLAnchorElement;
+function link(label: string, hash = "", className = "more"): HTMLElement {
+  const a = el("a", label, className) as HTMLAnchorElement;
   a.href = SITE + hash;
   a.target = "_blank";
   a.rel = "noopener";
@@ -59,7 +59,7 @@ export function render(match: Match, page: PageInfo | null): Node[] {
       ];
       for (const h of d.history) out.push(el("p", `Worth knowing: ${h.text}`));
       if (match.by === "title") out.push(el("p", "Matched by brand and product name. Make sure this is the product you're looking at.", "note"));
-      out.push(link("See why and check the sources", `#${d.id}`));
+      out.push(link("See why, with sources and setup help", `#${d.id}`));
       return out;
     }
     case "listed":
@@ -74,7 +74,13 @@ export function render(match: Match, page: PageInfo | null): Node[] {
         el("p", match.kind === "listed" ? `From the open ${standard} device list, not checked by hand.` : `Based on the listing saying ${standard}, not checked by hand.`, "note"),
       );
       if (standard === "Z-Wave") out.push(el("p", "Z-Wave devices are made for one region. Make sure you buy the US version.", "note"));
-      out.push(link("How these answers work"));
+      // Steps for this exact model when the site has them. Otherwise the general advice.
+      if (match.kind === "listed" && match.item.hasPairingHelp) {
+        out.push(link("Pairing help", `#find=${encodeURIComponent(`${match.item.brand} ${match.item.model}`)}`));
+      } else {
+        out.push(link(`How to pair a ${standard} device`, "#moving"));
+      }
+      out.push(link("How these answers work", "", "alt"));
       return out;
     }
     default: {

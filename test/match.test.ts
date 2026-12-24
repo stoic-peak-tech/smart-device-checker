@@ -97,3 +97,13 @@ describe("the name shown in the popup", () => {
   for (const [title, brand, want] of cases) it(want, () => expect(shortName({ title, brand })).toBe(want));
   it("keeps long names short", () => expect(shortName({ title: "word ".repeat(60) }).length).toBeLessThanOrEqual(81));
 });
+
+it("knows which listed devices have pairing help", () => {
+  const helped = (title: string) => {
+    const m = matchProduct({ title });
+    return m.kind === "listed" && m.item.hasPairingHelp;
+  };
+  expect(helped("Zooz Z-Wave On Off Switch ZEN71")).toBe(true);
+  expect(helped("SONOFF SNZB-02D Zigbee Temperature Sensor")).toBe(true);
+  expect(helped("Linear Z-Wave Wall Dimmer WD500Z-1")).toBe(false);
+});

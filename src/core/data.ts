@@ -18,15 +18,18 @@ export interface Listed {
   model: string;
   description: string;
   standard: "Zigbee" | "Z-Wave";
+  /** The site has pairing steps for it, or a link to them. */
+  hasPairingHelp: boolean;
 }
 
 export const updated: string = devicesJson.updated;
 export const devices = devicesJson.devices as unknown as Device[];
 
-const index = indexJson as unknown as { brands: string[]; items: [number, string, string, 0 | 1][] };
-export const listed: Listed[] = index.items.map(([b, model, description, s]) => ({
+const index = indexJson as unknown as { brands: string[]; items: [number, string, string, 0 | 1, (string | 1)?][] };
+export const listed: Listed[] = index.items.map(([b, model, description, s, help]) => ({
   brand: index.brands[b] ?? "",
   model,
   description,
   standard: s === 1 ? "Z-Wave" : "Zigbee",
+  hasPairingHelp: Boolean(help),
 }));

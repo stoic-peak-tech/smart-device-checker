@@ -35,4 +35,5 @@ a.more {
   background: var(--teal); color: var(--on-teal); font-weight: 600; text-align: center; text-decoration: none;
 }
 a.more:hover { background: var(--teal-dark); }
+a.alt { display: block; margin-top: 10px; font-size: 13px; text-align: center; color: var(--teal-dark); }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
