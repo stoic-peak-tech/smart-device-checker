@@ -12,7 +12,7 @@ Click the toolbar button on a product page. The answers link to the full checker
 
 ## Privacy
 
-See [PRIVACY.md](PRIVACY.md). The extension makes no network requests. The device data is built in.
+See the [privacy policy](https://stoicpeaktech.com/smart-home/device-checker/privacy/). The extension makes no network requests. The device data is built in.
 
 ## How it matches a product
 
@@ -48,6 +48,10 @@ npm run package    # makes smart-device-checker.zip
 ```
 
 To try it, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select `dist`.
+
+## Store listing
+
+`store/listing.md` has the text for the Chrome Web Store. The pictures are in `store/screenshots`. To remake them, run `npm run build` and then `python3 store/make-images.py`. It needs Python, Playwright and Chrome.
 
 ## Credits
 

@@ -1,4 +1,5 @@
 import { readProduct, type PageInfo } from "../core/extract";
+import { updated } from "../core/data";
 import { matchProduct, shortName, type Match } from "../core/match";
 
 // The part after # stays in the browser, so the site is not told which device was looked up.
@@ -106,7 +107,8 @@ async function init(): Promise<void> {
   } catch {
     // Pages like chrome:// can't be read.
   }
-  main.replaceChildren(...render(page ? matchProduct(page) : { kind: "none" }, page));
+  const day = new Date(`${updated}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  main.replaceChildren(...render(page ? matchProduct(page) : { kind: "none" }, page), el("p", `Device data from ${day}`, "data-date"));
 }
 
 void init();
