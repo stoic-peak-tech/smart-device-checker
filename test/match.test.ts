@@ -7,7 +7,7 @@ import listings from "./listings.json";
 const answer = (m: Match) => (m.kind === "reviewed" ? m.device.id : m.kind === "none" ? null : "std");
 
 describe("real store listings", () => {
-  // expected: an entry id, "std" for a Zigbee or Z-Wave answer, or null when the checker has nothing.
+  // expected: an entry id, "std" for a Zigbee, Z-Wave or Matter answer, or null when the checker has nothing.
   for (const { title, expected, ...rest } of listings as { title: string; model?: string; expected: string | null }[]) {
     it(`${title.slice(0, 80)} -> ${expected}`, () => {
       expect(answer(matchProduct({ title, ...rest }))).toBe(expected);
@@ -37,10 +37,42 @@ describe("accessories and look-alikes stay silent", () => {
     "Govee Plug-in Night Light",
     "Kasa Smart Security Camera EC60",
     "Adapter Plate for Schlage Encode",
-    "Govee Smart Plug with Matter",
     "Wi-Fi Smart Plug Works with Ring, Kasa and Alexa",
   ];
   for (const title of cases) it(title, () => expect(answer(matchProduct({ title }))).toBe(null));
+});
+
+describe("Matter in the title", () => {
+  const standard = (title: string) => {
+    const m = matchProduct({ title });
+    return m.kind === "standard" ? m.standard : null;
+  };
+  const yes = [
+    "Govee Smart Plug with Matter",
+    "TREATLIFE Matter Smart Light Switch, Works with Alexa, No Hub Required",
+    "Nanoleaf Matter Essentials Bulb, Thread",
+    "Zemismart MATTER Smart Roller Shade Motor",
+    "OREiN Matter A19 Bulb, No Extra Hub Needed",
+  ];
+  const no = [
+    "SwitchBot Lock Pro, Supports Matter, Hub Required",
+    "SwitchBot Curtain 3, Works with Matter via SwitchBot Hub",
+    "Aqara Smart Hub M3, Matter Controller",
+    "Amazon Echo Dot Speaker, Matter Controller",
+    "Smart Plug, Matter Ready with Future Update",
+    "Smart Plug, Matter Support Coming Soon",
+    "Outdoor Smart Light That Lasts No matter the Weather",
+    "Acme Security Camera with Matter",
+    "Acme Robot Vacuum, Works with Matter",
+    "Phone Case, Matter Black",
+    "Wall Plate for Matter Smart Switches",
+  ];
+  for (const title of yes) it(title, () => expect(standard(title)).toBe("Matter"));
+  for (const title of no) it(`${title} (silent)`, () => expect(standard(title)).toBe(null));
+  it("keeps the hand-checked answer when there is one", () => {
+    expect(answer(matchProduct({ title: "meross Matter Smart Plug Mini" }))).toBe("meross-matter-homekit");
+    expect(answer(matchProduct({ title: "Acme Zigbee and Matter Smart Bulb" }))).toBe("std");
+  });
 });
 
 describe("details from the page", () => {

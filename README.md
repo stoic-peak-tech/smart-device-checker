@@ -20,7 +20,7 @@ The code is in `src/core/match.ts`. It tries these in order:
 
 1. A model number from the page that belongs to a device in the data, when the brand agrees.
 2. The brand plus product words, using the rules in `src/core/rules.ts`.
-3. The words "Zigbee" or "Z-Wave" in the title.
+3. The words "Zigbee", "Z-Wave" or "Matter" in the title.
 
 If none fit, it says it isn't sure. A wrong answer is worse than no answer.
 

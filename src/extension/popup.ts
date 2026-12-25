@@ -71,7 +71,9 @@ export function render(match: Match, page: PageInfo | null): Node[] {
       else out.push(el("h2", `This looks like a ${standard} device`));
       out.push(
         answers([["Works offline?", "Yes"], ["Lock-in", "Low"], ["Home Assistant", "Locally"]]),
-        el("p", `You need a ${standard} radio to connect it to Home Assistant. If you use the maker's own hub or app, its rules apply.`),
+        el("p", standard === "Matter"
+          ? "Matter devices can connect to Home Assistant without the company's cloud. Some need the maker's app for setup or extra features. If it uses Thread, you also need a Thread border router."
+          : `You need a ${standard} radio to connect it to Home Assistant. If you use the maker's own hub or app, its rules apply.`),
         el("p", match.kind === "listed" ? `From the open ${standard} device list, not checked by hand.` : `Based on the listing saying ${standard}, not checked by hand.`, "note"),
       );
       if (standard === "Z-Wave") out.push(el("p", "Z-Wave devices are made for one region. Make sure you buy the US version.", "note"));

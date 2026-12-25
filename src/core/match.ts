@@ -9,7 +9,7 @@ export interface Product {
 export type Match =
   | { kind: "reviewed"; device: Device; by: "model" | "title" }
   | { kind: "listed"; item: Listed }
-  | { kind: "standard"; standard: "Zigbee" | "Z-Wave" }
+  | { kind: "standard"; standard: "Zigbee" | "Z-Wave" | "Matter" }
   | { kind: "none" };
 
 const squash = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
@@ -18,6 +18,11 @@ const WIFI = /\bwi-?fi\b/i;
 const NOT_A_MODEL = /^(a19|a21|b1[0-2]|br\d+|par\d+|st\d+|gu10|e\d\d|\d+(p|w|k|a|v|ghz|hz|mah|gb|amp|ft|in|pack|count|series|lr|mp|lm|h|m))$/;
 const ACCESSORY = /\b(mount|bracket|case|cover|skins?|solar panel|charger|charging|replacement|wall ?plate|wedge|battery pack|rechargeable battery|power adapter|cable|cord|yard signs?|stickers?|holder|protector|lens)\b/i;
 const HUB = /\b(adapter|stick|dongle|gateway|controller)\b|\bhub\b(?! (is )?(required|needed))/i;
+
+// Things that control or bridge Matter devices, and kinds where Matter covers little or nothing of what the product does.
+const MATTER_BRIDGE = /\b(hub|bridge|gateway|controller|router|border router|speaker|display|tv|stick|dongle|adapter)\b/i;
+// The product may only get Matter through a separate hub, or not have it yet.
+const MATTER_UNCLEAR = /(?<!\bno (\w+ )?)\bhubs? (is |are )?(required|needed)|\b(requires?|needs?|via|through|with) (an? |the )?(\w+ )?(hub|bridge|gateway)\b|matter[- ](ready|upgrad\w+)|\b(coming soon|camera|cam|doorbell|vacuum|robot|refrigerator|washer|dryer)\b|(not|without|doesn't) (support |work with )?matter/i;
 
 /** The part of a title that names the product, before the feature list starts. */
 function head(title: string): string {
@@ -99,6 +104,10 @@ export function matchProduct(p: Product): Match {
   // 3. The title names the standard. Skip hubs and radios, and anything that also uses Wi-Fi.
   if (/z-?wave|zigbee/i.test(title) && !WIFI.test(title) && !HUB.test(head(title))) {
     return { kind: "standard", standard: /z-?wave/i.test(title) ? "Z-Wave" : "Zigbee" };
+  }
+  // Matter works over Wi-Fi too. "No matter the weather" isn't a standard, so the capital letter counts.
+  if (/\bM(atter|ATTER)\b/.test(title) && !MATTER_UNCLEAR.test(title) && !MATTER_BRIDGE.test(head(title))) {
+    return { kind: "standard", standard: "Matter" };
   }
   return { kind: "none" };
 }
