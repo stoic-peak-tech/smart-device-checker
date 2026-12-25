@@ -1,5 +1,5 @@
 import { readProduct, type PageInfo } from "../core/extract";
-import { updated } from "../core/data";
+import { alternativesTo, updated } from "../core/data";
 import { matchProduct, notesFor, shortName, type Match } from "../core/match";
 
 // The part after # stays in the browser, so the site is not told which device was looked up.
@@ -59,6 +59,14 @@ export function render(match: Match, page: PageInfo | null): Node[] {
         el("p", d.summary),
       ];
       for (const h of notesFor(d, page)) out.push(el("p", `Worth knowing: ${h.text}`));
+      const others = alternativesTo(d);
+      if (others.length) {
+        const box = el("div", "", "instead");
+        box.append(el("h3", "Similar, with less lock-in"));
+        for (const o of others) box.append(link(`${o.brand} ${o.name}`, `#${o.id}`, "other"));
+        if (d.alternatives?.note) box.append(el("p", d.alternatives.note, "note"));
+        out.push(box);
+      }
       if (match.by === "title") out.push(el("p", "Matched by brand and product name. Make sure this is the product you're looking at.", "note"));
       out.push(link("See why, with sources and setup help", `#${d.id}`));
       return out;
