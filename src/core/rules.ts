@@ -47,6 +47,12 @@ export const rules: Record<string, Rule> = {
   "leviton-decora-wifi-2nd-gen": { brand: /^leviton\b/i, need: /decora smart.*(2nd|second) gen/i, not: /z-?wave|zigbee/i },
   "tapo-cameras": { brand: /^(tp-?link\b.{0,4})?tapo\b/i, need: /\bcam(era)?\b/i, not: /battery|solar|doorbell|\bhub\b|vacuum/i },
   "tapo-battery-doorbells": { brand: /^(tp-?link\b.{0,4})?tapo\b/i, need: /^(?=.*doorbell)(?=.*\b(d225|d235|td25)\b)/i },
+  "wyze-plug": { brand: /^wyze\b/i, need: /\bplugs?\b/i, not: /outdoor|plug-?in|cam|light|bulb/i },
+  "amazon-smart-thermostat": { brand: /^amazon\b/i, need: /^amazon\W+smart thermostat/i },
+  // Some Cync titles leave out Matter, so there's no rule for the ones without it. Only the old name is safe.
+  "cync-matter": { brand: /^(ge\b.{0,20})?cync\b/i, need: /\bM(atter|ATTER)\b/, not: /camera|thermostat|sensor|remote/i },
+  "cync-wifi": { brand: /^c by ge\b/i, need: /bulb|light|lamp|plug|strip/i, not: /matter|switch|remote|sensor/i },
+  "simplisafe-cameras": { brand: /^simplisafe\b/i, need: CAMERA, not: /\b(system|piece|solar|mount|battery pack)\b/i },
   "govee-plugs": { brand: /^govee\b/i, need: /\bplugs?\b/i, not: /matter|light|lamp|bulb|sensor|plug-?in/i },
   "google-nest-thermostat-2020": { brand: NEST, need: /nest thermostat\b/i, not: /learning|thermostat e\b|sensor/i },
   "amazon-smart-plug": { brand: /^amazon\b/i, need: /^amazon\W+smart plug/i, not: /matter/i },
