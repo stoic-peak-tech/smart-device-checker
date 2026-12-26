@@ -12,6 +12,8 @@ export interface Device {
   summary: string;
   /** `models` is there when the news affects only some models. */
   history: { date: string; text: string; source: string; models?: string[] }[];
+  /** Similar products with low lock-in, picked by hand. */
+  alternatives?: { ids: string[]; note?: string };
   video_at_home?: { verdict: string; note: string };
 }
 export interface Listed {
@@ -25,6 +27,9 @@ export interface Listed {
 
 export const updated: string = devicesJson.updated;
 export const devices = devicesJson.devices as unknown as Device[];
+
+export const alternativesTo = (d: Device): Device[] =>
+  (d.alternatives?.ids ?? []).flatMap((id) => devices.find((x) => x.id === id) ?? []);
 
 const index = indexJson as unknown as { brands: string[]; items: [number, string, string, 0 | 1, (string | 1)?][] };
 export const listed: Listed[] = index.items.map(([b, model, description, s, help]) => ({

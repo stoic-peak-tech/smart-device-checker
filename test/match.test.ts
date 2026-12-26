@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { devices } from "../src/core/data";
+import { alternativesTo, devices } from "../src/core/data";
 import { matchProduct, notesFor, shortName, type Match } from "../src/core/match";
 import { rules } from "../src/core/rules";
 import listings from "./listings.json";
@@ -189,5 +189,21 @@ describe("notes that affect only some models", () => {
   for (const [title, model, want] of cases) it(`${title} ${model ?? ""}`, () => expect(notes(title, model)).toEqual(want));
   it("names each model in the note itself", () => {
     for (const d of devices) for (const h of d.history) for (const m of h.models ?? []) expect(h.text).toContain(m);
+  });
+});
+
+describe("similar products with less lock-in", () => {
+  for (const d of devices.filter((x) => x.alternatives)) {
+    it(d.id, () => {
+      const others = alternativesTo(d);
+      expect(others.length).toBe(d.alternatives?.ids.length);
+      for (const o of others) {
+        expect(o.verdicts.lock_in).toBe("Low");
+        expect(o.lock_in_points).toBeLessThan(d.lock_in_points);
+      }
+    });
+  }
+  it("suggests nothing for a product that already has low lock-in", () => {
+    for (const d of devices.filter((x) => x.verdicts.lock_in === "Low")) expect(alternativesTo(d)).toEqual([]);
   });
 });
