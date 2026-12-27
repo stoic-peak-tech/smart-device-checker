@@ -30,6 +30,8 @@ dd { margin: 0; font-weight: 600; text-align: right; }
 .mid { color: var(--mid); }
 .bad { color: var(--bad); }
 .note { font-size: 13px; color: var(--stone); overflow-wrap: anywhere; }
+.report { font-size: 13px; text-align: center; color: var(--stone); }
+.report a { color: var(--teal-dark); }
 .data-date { margin-top: 12px; font-size: 12px; text-align: center; color: var(--stone); }
 a.more {
   display: block; margin-top: 14px; padding: 9px 12px; border-radius: 6px;
