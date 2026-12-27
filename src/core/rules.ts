@@ -7,6 +7,8 @@ export interface Rule {
   not?: RegExp;
 }
 
+/** Spare parts name the vacuum they fit. */
+const VACUUM_PARTS = /\b(filters|dust bags?|side brush(es)?|accessor(y|ies)|parts|mop (pads?|cloths?)|cleaning solution|cleaning fluid|compatible with (irobot|roomba|roborock|shark|ecovacs|deebot|dreame))\b/i;
 const CAMERA = /doorbell|\bcam(era)?\b/i;
 const KASA = /^(tp-?link\b.{0,4})?(kasa|tapo)\b/i;
 const NEST = /^(google\b.{0,4})?nest\b/i;
@@ -47,6 +49,22 @@ export const rules: Record<string, Rule> = {
   "leviton-decora-wifi-2nd-gen": { brand: /^leviton\b/i, need: /decora smart.*(2nd|second) gen/i, not: /z-?wave|zigbee/i },
   "tapo-cameras": { brand: /^(tp-?link\b.{0,4})?tapo\b/i, need: /\bcam(era)?\b/i, not: /battery|solar|doorbell|\bhub\b|vacuum/i },
   "tapo-battery-doorbells": { brand: /^(tp-?link\b.{0,4})?tapo\b/i, need: /^(?=.*doorbell)(?=.*\b(d225|d235|td25)\b)/i },
+  "chamberlain-myq": { brand: /^(chamberlain|lift-?master|myq)\b/i, need: /\bmyq\b|smart garage/i, not: /\b(keypad|remote|doorbell|lock)\b|^(?!.*opener).*camera/i },
+  "genie-aladdin-connect": { brand: /^(the )?genie\b/i, need: /aladdin connect/i },
+  "konnected-gdo-blaq": { brand: /^konnected\b/i, need: /blaq/i },
+  "ratgdo": { brand: /^ratgdo/i, need: /ratgdo/i },
+  "meross-garage-homekit": { brand: /^meross\b/i, need: /^(?=.*garage)(?=.*(homekit|apple home))/i },
+  "tailwind-iq3": { brand: /^tailwind\b/i, need: /\biq3\b/i },
+  "roomba-matter": { brand: /^irobot\b|^roomba\b/i, need: /combo 10 max|\bplus 50[45]\b|\bmax 70[05]\b|\b(roomba|combo) 505\b/i, not: VACUUM_PARTS },
+  "roomba-classic": { brand: /^irobot\b|^roomba\b/i, need: /\broomba( combo)? ([ij][1-9]\+?|s9\+?|6\d\d|9[68]\d)(?![\w])/i, not: VACUUM_PARTS },
+  "roomba-cloud": { brand: /^irobot\b|^roomba\b/i, need: /\b(roomba|combo|plus) [14]05\b/i, not: VACUUM_PARTS },
+  "eufy-vacuums-matter": { brand: /^eufy\b/i, need: /^(?=.*(robot(ic)? vacuum|robovac|omni))(?=.*\b(e25|e28|omni s2|s2 omni|vacuum s2)\b)/i, not: VACUUM_PARTS },
+  // The 11S has no Wi-Fi, so there's nothing to lock in.
+  "eufy-vacuums": { brand: /^eufy\b/i, need: /robot(ic)? vacuum|robovac/i, not: new RegExp(`${VACUUM_PARTS.source}|\\b(e25|e28|s2|11s)\\b|matter`, "i") },
+  "roborock-vacuums": { brand: /^roborock\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
+  "ecovacs-deebot": { brand: /^ecovacs\b|^deebot\b/i, need: /robot(ic)? vacuum|deebot/i, not: VACUUM_PARTS },
+  "dreame-vacuums": { brand: /^dreame\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
+  "shark-robot-vacuums": { brand: /^shark\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
   "wyze-plug": { brand: /^wyze\b/i, need: /\bplugs?\b/i, not: /outdoor|plug-?in|cam|light|bulb/i },
   "amazon-smart-thermostat": { brand: /^amazon\b/i, need: /^amazon\W+smart thermostat/i },
   // Some Cync titles leave out Matter, so there's no rule for the ones without it. Only the old name is safe.
