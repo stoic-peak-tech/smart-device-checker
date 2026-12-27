@@ -7,6 +7,8 @@ export interface Device {
   brand: string;
   name: string;
   models: string[];
+  /** Models that match but aren't printed, because the list is long. */
+  more_models?: string[];
   verdicts: { offline: string; lock_in: string; home_assistant: string };
   lock_in_points: number;
   summary: string;

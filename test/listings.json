@@ -39,7 +39,7 @@
   {"title":"Cync - A19 Smart LED Light Bulbs (2 Pack) - Color Changing - Full Color","model":"93128982","expected":"cync-wifi"},
   {"title":"Minoston Zwave Outlet Mini, 800 Z-Wave Long Range Smart Plug, Compact Size | Z-Wave Hub Required, Built-in Repeater (MP31Z)","expected":"std"},
   {"title":"Minoston Zwave Plug, 800 Series with Energy Monitoring, Power Meter Z-Wave Outlet Switch, Z-Wave hub Required, Home Assistant (MP31ZP)","expected":"std"},
-  {"title":"THIRDREALITY ZigBee Smart Plug 4 Pack with Real-time Energy Monitoring,15A Outlet, Zigbee Repeater,ETL Certified,ZigBee Hub Required","expected":"std"},
+  {"title":"THIRDREALITY ZigBee Smart Plug 4 Pack with Real-time Energy Monitoring,15A Outlet, Zigbee Repeater,ETL Certified,ZigBee Hub Required","expected":"third-reality"},
   {"title":"Shelly Wave Plug US LR | Z-Wave Long Range Smart Plug with Power Monitoring 15 A | Home Automation","expected":"std"},
   {"title":"Shelly Smart Plug UL, WiFi, Bluetooth, Zigbee, Matter Outlet with Power Metering, Works with HomeKit, Google Home, Alexa, Home Assistant, Plug US Gen4 Black","expected":"shelly-wifi"},
   {"title":"Aeotec Smart Switch 6, Zwave Switch Z-Wave Plus Plug 15A for Home Security Automation Z-Wave Power Monitor","expected":"std"},
