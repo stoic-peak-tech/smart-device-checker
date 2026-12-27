@@ -50,7 +50,24 @@ describe("accessories and look-alikes stay silent", () => {
     "Aqara Radiator Thermostat E1, Works with Apple Home",
     "Wyze Plug Outdoor, Dual Outlets",
     "C-Wire Adapter for Amazon Smart Thermostat",
-    "SimpliSafe 8 Piece Wireless Home Security System with Outdoor Camera",
+    "Levoit Core 300-P Air Purifier for Home, HEPA Filter",
+    "Levoit Core 400S Air Purifier Replacement Filter",
+    "Aqara Door and Window Sensor P2, Thread",
+    "Ring Alarm Contact Sensor (2nd Gen)",
+    "Ring Alarm Range Extender",
+    "Kidde Smoke Detector, 10-Year Battery",
+    "X-Sense Smoke Detector Alarm, 10-Year Battery",
+    "SimpliSafe - Smart Lock Series 2",
+    "Nanoleaf Shapes Mounting Plates",
+    "Emerson Sensi Wi-Fi Programmable Thermostat",
+    "Linkind Smart Solar Spotlights Outdoor SL5, APP Control",
+    "YoLink Local Hub YS1606-UC",
+    "eufy Video Smart Lock E330",
+    "eufy Security SoloCam C210, Wireless Outdoor",
+    "eufy Security Indoor Cam C220, 2K Pan and Tilt",
+    "eufy Indoor Cam E30, 4K",
+    "Replacement Battery Door for Smart Lock",
+    "Emporia Smart Plug, Energy Monitoring",
     "Cync Smart Thermostat",
     "Tapo SolarCam C402 Kit, Battery Security Camera",
     "Amazon Basics Smart Plug, Works with Alexa Only",
@@ -104,6 +121,12 @@ describe("details from the page", () => {
   it("uses the model number field", () => {
     expect(answer(matchProduct({ title: "Connect Smart Deadbolt", brand: "SCHLAGE", model: "BE469ZP CAM 619" }))).toBe("schlage-be469");
   });
+  it("reads a replacement deadbolt as a lock, not a spare part", () => {
+    expect(answer(matchProduct({ title: "Smart Lock E31 WiFi Replacement Deadbolt Unlock with eufy App, Keypad - Black", brand: "eufy" }))).toBe("eufy-locks-matter");
+  });
+  it("knows the Govee lights Home Assistant lists", () => {
+    expect(answer(matchProduct({ title: "Govee - Permanent Outdoor Lights Pro 100ft", model: "H706B" }))).toBe("govee-lan-lights");
+  });
   it("needs the brand to agree with the model", () => {
     expect(answer(matchProduct({ title: "Acme Widget S31ZB" }))).toBe(null);
   });
@@ -118,6 +141,26 @@ it("every rule points at a real entry", () => {
 });
 describe("every entry can be reached from a realistic title", () => {
   const examples: Record<string, string> = {
+    "eufy-locks-matter": "eufy - FamiLock E34 Smart Lock, Palm Vein Recognition, Wi-Fi Deadbolt",
+    "eufy-locks-wifi": "eufy - Smart Lock C220, Fingerprint Keyless Wi-Fi Deadbolt",
+    "honeywell-x2s": "Honeywell Home - RTH2CWF - Gray",
+    "sensi-homekit": "Copeland - Sensi Touch Smart Programmable Wi-Fi Thermostat-Works with Alexa, C-Wire Required - Black",
+    "sensi-touch-2-lite": "Sensi Touch 2 Smart Thermostat with Touchscreen",
+    "mysa-thermostats": "Mysa - Smart Programmable Wi-Fi Thermostat",
+    "levoit-vesync": "Levoit Core 400S-P Smart Air Purifier",
+    "yolink": "YoLink Water Leak Sensor 4",
+    "aqara-zigbee-sensors": "Aqara Door and Window Sensor, Requires AQARA HUB",
+    "third-reality": "THIRDREALITY Zigbee Contact Sensor",
+    "broadlink-remotes": "BroadLink RM4 Mini IR Remote",
+    "nanoleaf-panels": "Nanoleaf - Lines 60 Degrees Smarter Kit (9 Light Lines)",
+    "linkind-wifi": "Linkind Smart Light Bulbs, Work with Alexa & Google Home",
+    "sonoff-wifi": "SONOFF S40 WiFi Smart Plug with Energy Monitoring",
+    "ring-alarm": "Ring Alarm 8-Piece Kit",
+    "kidde-ring": "Kidde - Hardwired Ring App Enabled Smart Smoke & Carbon Monoxide Detector",
+    "x-sense": "X-Sense Wi-Fi Water Leak Detector",
+    "simplisafe-alarm": "SimpliSafe 8 Piece Wireless Home Security System with Outdoor Camera",
+    "moen-flo": "Moen 900-001 Flo Smart Water Monitor and Automatic Shutoff",
+    "emporia-vue": "Emporia Vue 3 Energy Monitor",
     "sonoff-s31-lite-zb": "SONOFF S31 Lite 15A Zigbee Smart Plug ETL Certified, 4-Pack",
     "schlage-be469": "Schlage BE469ZP CEN 622 Connect Smart Deadbolt with Alarm",
     "bond-bridge": "BOND Bridge | Works with Alexa, Google Home | Ceiling Fans with Remotes",

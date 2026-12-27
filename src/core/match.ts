@@ -16,7 +16,7 @@ const squash = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9
 const WIFI = /\bwi-?fi\b/i;
 // Bulb shapes, resolutions and ratings look like model numbers but aren't.
 const NOT_A_MODEL = /^(a19|a21|b1[0-2]|br\d+|par\d+|st\d+|gu10|e\d\d|\d+(p|w|k|a|v|ghz|hz|mah|gb|amp|ft|in|pack|count|series|lr|mp|lm|h|m))$/;
-const ACCESSORY = /\b(mount|bracket|case|cover|skins?|solar panel|charger|charging|replacement|wall ?plate|wedge|battery pack|rechargeable battery|power adapter|cable|cord|yard signs?|stickers?|holder|protector|lens)\b/i;
+const ACCESSORY = /\b(mount|bracket|case|cover|skins?|solar panel|charger|charging|replacement(?! (smart )?(deadbolt|lock))|wall ?plate|wedge|battery pack|rechargeable battery|power adapter|cable|cord|yard signs?|stickers?|holder|protector|lens)\b/i;
 const HUB = /\b(adapter|stick|dongle|gateway|controller)\b|\bhub\b(?! (is )?(required|needed))/i;
 
 // Things that control or bridge Matter devices, and kinds where Matter covers little or nothing of what the product does.
@@ -30,11 +30,11 @@ function head(title: string): string {
   return afterBrand.split(/[,|(—–:+]| - | with /i)[0] ?? "";
 }
 
-/** Put the brand first when the store keeps it out of the title. */
+/** Put the brand first when the store keeps it out of the product name. A later mention, as in "with eufy App", doesn't count. */
 function fullTitle(p: Product): string {
   const title = p.title.replace(/[\u200e\u200f®™]/g, "").replace(/\s+/g, " ").trim();
   const brand = p.brand?.trim();
-  return brand && !squash(title).includes(squash(brand)) ? `${brand} ${title}` : title;
+  return brand && !squash(head(title)).includes(squash(brand)) ? `${brand} ${title}` : title;
 }
 
 /** A short name for the product on the page, so the shopper can see what was read. */
@@ -83,7 +83,7 @@ export function matchProduct(p: Product): Match {
 
   // 1. An exact model number, from a brand that agrees with the title.
   for (const device of devices) {
-    if (device.models.some((m) => hasModel(m, 5)) && sharesBrand(device.brand, title)) {
+    if ([...device.models, ...(device.more_models ?? [])].some((m) => hasModel(m, 5)) && sharesBrand(device.brand, title)) {
       // Bluetooth and Wi-Fi versions of a lock have their own answer. So does the Z-Wave one.
       if (rules[device.id]?.not?.test(title)) continue;
       return { kind: "reviewed", device, by: "model" };
