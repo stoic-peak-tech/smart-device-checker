@@ -1,6 +1,7 @@
 import { readProduct, type PageInfo } from "../core/extract";
 import { alternativesTo, updated } from "../core/data";
 import { matchProduct, notesFor, shortName, type Match } from "../core/match";
+import { reportLink } from "../core/report";
 
 // The part after # stays in the browser, so the site is not told which device was looked up.
 const SITE = "https://stoicpeaktech.com/smart-home/device-checker/";
@@ -38,6 +39,16 @@ function link(label: string, hash = "", className = "more"): HTMLElement {
   return a;
 }
 
+function report(page: PageInfo, answer: string): HTMLElement {
+  const p = el("p", "Something wrong or missing? ", "report");
+  const a = el("a", "Email support") as HTMLAnchorElement;
+  a.href = reportLink(page, answer);
+  a.target = "_blank";
+  a.rel = "noopener";
+  p.append(a);
+  return p;
+}
+
 export function render(match: Match, page: PageInfo | null): Node[] {
   if (!page?.isProduct) {
     return [el("h2", "Open a product page"), el("p", "Go to a smart home product in an online store, then click this button again."), link("Search the full checker")];
@@ -68,7 +79,7 @@ export function render(match: Match, page: PageInfo | null): Node[] {
         out.push(box);
       }
       if (match.by === "title") out.push(el("p", "Matched by brand and product name. Make sure this is the product you're looking at.", "note"));
-      out.push(link("See why, with sources and setup help", `#${d.id}`));
+      out.push(link("See why, with sources and setup help", `#${d.id}`), report(page, `${d.brand} ${d.name}`));
       return out;
     }
     case "listed":
@@ -91,7 +102,7 @@ export function render(match: Match, page: PageInfo | null): Node[] {
       } else {
         out.push(link(`How to pair a ${standard} device`, "#moving"));
       }
-      out.push(link("How these answers work", "", "alt"));
+      out.push(link("How these answers work", "", "alt"), report(page, match.kind === "listed" ? `${match.item.brand} ${match.item.model}` : `${standard} device`));
       return out;
     }
     default: {
@@ -101,6 +112,7 @@ export function render(match: Match, page: PageInfo | null): Node[] {
         el("p", "It isn't in the checker yet, or the listing doesn't say enough to match it."),
         ...(read ? [el("p", `Read from the page: ${read}`, "note")] : []),
         link("Search the full checker"),
+        report(page, "Not sure about this one"),
       ];
     }
   }
