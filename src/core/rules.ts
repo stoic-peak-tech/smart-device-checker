@@ -65,8 +65,9 @@ export const rules: Record<string, Rule> = {
   "ecovacs-deebot": { brand: /^ecovacs\b|^deebot\b/i, need: /robot(ic)? vacuum|deebot/i, not: VACUUM_PARTS },
   "dreame-vacuums": { brand: /^dreame\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
   "shark-robot-vacuums": { brand: /^shark\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
+  // Feit and BN-LINK also sell bulbs and timers with no Wi-Fi, so the title has to say smart or Wi-Fi. DAYBETTER strips use another app.
   // Any brand counts if the title says it uses Tuya or the Smart Life app.
-  "tuya-wifi": { brand: /^(gosund|treatlife|eightree)\b|\btuya\b|\bsmart ?life app\b/i, need: /plug|outlet|light|bulb|switch|dimmer/i, not: /matter|zigbee|z-?wave|thread|camera|doorbell|lock|\bhub\b(?! (is )?(not )?(required|needed))|gateway|sensor/i },
+  "tuya-wifi": { brand: /^(gosund|treatlife|eightree)\b|^(feit( electric)?|bn-?link)\b(?=.*\b(smart|wi-?fi)\b)|^daybetter\b(?=.*\bsmart\b)(?=.*\bbulbs?\b)|\btuya\b|\bsmart ?life app\b/i, need: /plug|outlet|light|bulb|switch|dimmer/i, not: /matter|zigbee|z-?wave|thread|camera|doorbell|lock|\bhub\b(?! (is )?(not )?(required|needed))|gateway|sensor/i },
   "switchbot": { brand: /^switchbot\b/i, need: /\bbot\b|curtain|blind|shade|lock|meter|sensor|leak detector|plug|switch\b|\bhub\b/i, not: /vacuum|camera|\bcam\b|doorbell|purifier|humidifier|\bk\d\d|\bs\d\d|hub mini(?!.*matter)/i },
   "aqara-hubs": { brand: /^aqara\b/i, need: /\b(m2|m3|m100|m200)\b/i, not: /sensor|lock|camera|doorbell|switch|button|requires|bulb|curtain/i },
   "aqara-thermostat-w200": { brand: /^aqara\b/i, need: /\bw200\b/i, not: /adapter/i },
@@ -110,4 +111,17 @@ export const rules: Record<string, Rule> = {
   "simplisafe-alarm": { brand: /^simplisafe\b/i, need: /security (system|kit)|alarm system|\bpiece (kit|wireless)/i },
   "moen-flo": { brand: /^moen\b/i, need: /\bflo\b.*(water|shutoff|monitor|valve|leak)|smart water (monitor|shut)/i },
   "emporia-vue": { brand: /^emporia\b/i, need: /\bvue\b/i, not: /\bplug|charger/i },
+  // The Bolt SE has both Wi-Fi and Matter, even when the title leaves Matter out.
+  "ultraloq-matter": { brand: /^(u-?tec\b.{0,4})?ultraloq\b/i, need: /matter|\bbolt se\b/i, not: /z-?wave|bridge/i },
+  "ultraloq-wifi": { brand: /^(u-?tec\b.{0,4})?ultraloq\b/i, need: /wi-?fi/i, not: /matter|\bbolt se\b|z-?wave|bridge/i },
+  "lockly-zeno": { brand: /^lockly\b/i, need: /\bzeno\b|\bvisage\b/i },
+  "lockly-other": { brand: /^lockly\b/i, need: /\b(secure|flex touch|access touch|vision|pin genie)\b/i, not: /zeno|visage|z-?wave|matter|\b(hub|link)\b(?! (is )?(not )?(required|needed))/i },
+  "tapo-locks": { brand: /^(tp-?link\b.{0,4})?tapo\b/i, need: /\b(smart |door |wi-?fi )lock\b|deadbolt/i, not: /matter|camera|doorbell/i },
+  "desloc-locks": { brand: /^desloc\b/i, need: /^(?=.*lock)(?=.*(wi-?fi|\bapp\b|\bplus\b|gateway))/i },
+  "aqara-g410": { brand: /^aqara\b/i, need: /\bg410\b/i },
+  "nest-protect-yale": { brand: NEST, need: /\bnest protect\b|\bnest x yale\b/i },
+  // Winix and Coway sell plenty with no Wi-Fi, so only the ones known to have it count.
+  "winix": { brand: /^winix\b/i, need: /\b(5510|5520|5530|c545|c610|c710|c909|am90|hr1000|t500|t800|9800)\b/i, not: /filter (set|pack|for)|replacement/i },
+  "coway-airmega": { brand: /^coway\b/i, need: /airmega (250s|300s|400s|icons)\b/i, not: /filter (set|pack|for)|replacement/i },
+  "abode": { brand: /^abode\b/i, need: /security (system|kit)|alarm system/i },
 };
