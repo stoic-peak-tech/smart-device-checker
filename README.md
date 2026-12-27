@@ -60,7 +60,7 @@ npm run build:firefox
 
 It builds on Linux and macOS with Node 22 or 24 and the npm that comes with it. All build tools come from npm at the versions in `package-lock.json`. The build joins the files in `src` into one `popup.js`. It doesn't shorten or hide the code.
 
-To try it, open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on**, and select `dist-firefox/manifest.json`. It needs Firefox 140 or newer.
+To try it, open `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on**, and select `dist-firefox/manifest.json`. It needs Firefox 142 or newer.
 
 To make the two files for Mozilla, commit first, then run:
 
