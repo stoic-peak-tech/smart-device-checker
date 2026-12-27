@@ -1,7 +1,7 @@
 [
   {"title":"Kasa Smart Plug HS103P4, Smart Wi-Fi Outlet, Touch Actuator, Works with Alexa, Echo, Google Home, No Hub Required, 15 Amp","expected":"tp-link-kasa-tapo"},
   {"title":"Kasa Smart Plug Ultra Mini 15A, EP10P2, Smart Home Wi-Fi Outlet Works with Alexa & Google Home, No Hub Required","expected":"tp-link-kasa-tapo"},
-  {"title":"EIGHTREE Smart Plug WiFi Outlet Works with Alexa & Google Home, 15A, 4-Pack","expected":null},
+  {"title":"EIGHTREE Smart Plug WiFi Outlet Works with Alexa & Google Home, 15A, 4-Pack","expected":"tuya-wifi"},
   {"title":"Govee Smart Plug, WiFi Outlet Compatible with Alexa & Google Assts, 4 pcs","expected":"govee-plugs"},
   {"title":"meross Smart Plug 15A, Works with Apple HomeKit, Voice & APP Control 4 Pack","expected":"meross-matter-homekit"},
   {"title":"meross Matter Smart Plug, Energy Monitoring, Standby Killer, FFS Easy Setup","expected":"meross-matter-homekit"},
@@ -61,6 +61,8 @@
   {"title":"Shark - Matrix Self-Emptying Robot Vacuum with Precision Home Mapping and Extended Runtime, Wi-Fi Connected - Black","model":"RV2320S","expected":"shark-robot-vacuums"},
   {"title":"CHAMBERLAIN Smart Garage Control - Wireless Garage Hub and Sensor with Wifi & Bluetooth - Smartphone Controlled, myQ-G0401-ES, White","model":"myQ-G0401-ES","expected":"chamberlain-myq"},
   {"title":"meross Smart Garage Door Opener Remote, Compatible with Apple HomeKit, Siri, CarPlay, Alexa, Google, SmartThings, and Android, Universal WiFi Garage Door Controller, App + Voice Control, No Hub Needed","model":"MSG100","expected":"meross-garage-homekit"},
+  {"title":"Aqara UWB Smart Lock U400, Keyless Entry Door Lock, Front Deadbolt, Black","model":"DL-D06E","expected":"aqara-locks-thread"},
+  {"title":"Aqara - Smart Thermostat W200 with Apple Adaptive Temperature, Clean Energy Guidance, Matter Hub, Works with Apple Home - Black","model":"SRT-A06E","expected":"aqara-thermostat-w200"},
   {"title":"SimpliSafe - Smart Alarm Wireless Indoor Security Camera - White","expected":"simplisafe-cameras"},
   {"title":"AOSU - 2K QHD Wi-Fi Indoor Smart Security Camera and Monitor, 360° PTZ","expected":null},
   {"title":"TP-Link - Tapo Pan-Tilt 360° Viewing Coverage, 2K Crystal-Clear Video, Home Security Camera - No Monthly Fees - White","expected":"tapo-cameras"},

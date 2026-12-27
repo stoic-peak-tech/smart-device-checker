@@ -65,6 +65,18 @@ export const rules: Record<string, Rule> = {
   "ecovacs-deebot": { brand: /^ecovacs\b|^deebot\b/i, need: /robot(ic)? vacuum|deebot/i, not: VACUUM_PARTS },
   "dreame-vacuums": { brand: /^dreame\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
   "shark-robot-vacuums": { brand: /^shark\b/i, need: /robot(ic)? vacuum/i, not: VACUUM_PARTS },
+  // Any brand counts if the title says it uses Tuya or the Smart Life app.
+  "tuya-wifi": { brand: /^(gosund|treatlife|eightree)\b|\btuya\b|\bsmart ?life app\b/i, need: /plug|outlet|light|bulb|switch|dimmer/i, not: /matter|zigbee|z-?wave|thread|camera|doorbell|lock|\bhub\b(?! (is )?(not )?(required|needed))|gateway|sensor/i },
+  "switchbot": { brand: /^switchbot\b/i, need: /\bbot\b|curtain|blind|shade|lock|meter|sensor|plug|switch\b|\bhub\b/i, not: /vacuum|camera|\bcam\b|doorbell|purifier|humidifier|\bk\d\d|\bs\d\d|hub mini(?!.*matter)/i },
+  "aqara-hubs": { brand: /^aqara\b/i, need: /\b(m2|m3|m100|m200)\b/i, not: /sensor|lock|camera|doorbell|switch|button|requires|bulb|curtain/i },
+  "aqara-thermostat-w200": { brand: /^aqara\b/i, need: /\bw200\b/i, not: /adapter/i },
+  "aqara-locks-thread": { brand: /^aqara\b/i, need: /\bu(200|300|400)\b/i, not: /\blite\b/i },
+  "aqara-locks-zigbee": { brand: /^aqara\b/i, need: /\bu(50|100)\b/i },
+  "opensprinkler": { brand: /^opensprinkler\b/i, need: /opensprinkler/i, not: /expander|enclosure/i },
+  "rainbird-lnk": { brand: /^rain ?bird\b/i, need: /\blnk2?\b|wi-?fi/i },
+  "rachio": { brand: /^rachio\b/i, need: /sprinkler|controller|irrigation|hose timer/i, not: /enclosure|flow meter/i },
+  "orbit-bhyve": { brand: /^(orbit\b.*b-?hyve|b-?hyve)\b/i, need: /sprinkler|timer|controller|irrigation/i },
+  "hunter-hydrawise": { brand: /^hunter\b/i, need: /hydrawise/i },
   "wyze-plug": { brand: /^wyze\b/i, need: /\bplugs?\b/i, not: /outdoor|plug-?in|cam|light|bulb/i },
   "amazon-smart-thermostat": { brand: /^amazon\b/i, need: /^amazon\W+smart thermostat/i },
   // Some Cync titles leave out Matter, so there's no rule for the ones without it. Only the old name is safe.
