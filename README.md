@@ -77,6 +77,10 @@ npm run package:source    # makes smart-device-checker-source.zip
 
 The Zigbee and Z-Wave lists come from Zigbee2MQTT and Z-Wave JS, both under the MIT license. The notices are in `public/LICENSES.txt` and ship with the extension. Neither project is connected with this one.
 
+## Support
+
+Smart Device Checker is free. If it saved you some time or a bad purchase, you can [buy me a coffee](https://buy.stripe.com/eVq28t1T5bptaxW9NR87K00). Tips never affect an answer or a suggestion.
+
 ## License
 
 This extension is not open source. You can read the code, but all rights are reserved, except for parts that belong to other projects. See `LICENSE`.
