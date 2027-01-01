@@ -1,6 +1,6 @@
 {
   "version": "0.11",
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -1965,9 +1965,9 @@
         },
         "no_open_standard_or_local_api": {
           "value": true,
-          "source": "https://support.simplisafe.com/conversations/product-requests-and-suggestions/expose-cameras-to-real-time-streaming-protocol-rtsp/624763b3385d98640adcb954",
-          "checked": "2026-12-26",
-          "note": "SimpliSafe lists the request for RTSP video as not in development"
+          "source": "https://support.simplisafe.com/articles/using-your-system/does-simplisafe-integrate-with-other-smart-home-devices",
+          "checked": "2026-12-27",
+          "note": "SimpliSafe says it works with Alexa, Google and August locks, but not Apple Home. It lists no way to connect directly to the cameras"
         },
         "core_features_need_subscription": {
           "value": true,
@@ -2605,7 +2605,7 @@
           "value": true,
           "source": "https://www.matteralpha.com/review/honeywell-home-x8s-smart-thermostat-review",
           "checked": "2026-12-25",
-          "note": "A reviewer had to set up the First Alert app before the thermostat would give a Matter code"
+          "note": "A reviewer had to set up the app, then called First Alert, before the thermostat would give a Matter code"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2620,7 +2620,7 @@
           "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
-      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only, and set it up in the First Alert app first.",
+      "summary": "Supports Matter, so Home Assistant can control it locally. Expect basic controls only, and set it up in the Resideo Connect app (formerly First Alert) first.",
       "owner_review": null,
       "history": [],
       "keywords": [
@@ -2671,7 +2671,7 @@
           "value": true,
           "source": "https://community.home-assistant.io/t/honeywell-x2s-thermostat-is-complete-garbage/875192?page=2",
           "checked": "2026-12-27",
-          "note": "You need the First Alert app, online, to get the Matter code"
+          "note": "You need the Resideo Connect app (formerly First Alert), online, to get the Matter code"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2686,7 +2686,7 @@
           "note": "It can be controlled locally, so there's no service to pay for"
         }
       },
-      "summary": "Home Assistant can set the temperature and mode through Matter, but not the fan or humidity. You have to set it up in the First Alert app first, and one owner found it keeps contacting Resideo.",
+      "summary": "Home Assistant can set the temperature and mode through Matter, but not the fan or humidity. You have to set it up in the Resideo Connect app (formerly First Alert) first, and one owner found it keeps contacting Resideo.",
       "owner_review": null,
       "history": [],
       "keywords": [
@@ -3052,6 +3052,42 @@
             "affects": "Kasa EP25, hardware version 2.6",
             "status": "Fixed. Install firmware 1.4.1 Build 260924 or later."
           }
+        },
+        {
+          "date": "2026-10-14",
+          "text": "In October 2026, TP-Link reported a flaw that could let someone on your network control some Kasa devices without a password. In some cases it could also expose your account details. Install the latest update.",
+          "source": "https://www.tp-link.com/us/support/faq/5342/",
+          "models": [
+            "HS103",
+            "HS200",
+            "HS210",
+            "HS220",
+            "HS300",
+            "EP10",
+            "EP40",
+            "EP40A",
+            "KP115",
+            "KP200",
+            "KP303",
+            "KP400",
+            "KP401",
+            "KP405",
+            "KS200",
+            "KS200M",
+            "KS220",
+            "KS220M",
+            "ES20M",
+            "KS230",
+            "KL110",
+            "KL125",
+            "KL135",
+            "KL420L5"
+          ],
+          "alert": {
+            "title": "Kasa plug, switch and bulb flaw",
+            "affects": "Certain hardware versions of the Kasa HS103, HS200, HS210, HS220, HS300, EP10, EP40, EP40A, KP115, KP200, KP303, KP400, KP401, KP405, KS200, KS200M, KS220, KS220M, ES20M, KS230 kit, KL110, KL125, KL135 and KL420L5",
+            "status": "Fixed. The fixed version depends on the model, so check TP-Link's list."
+          }
         }
       ],
       "keywords": [
@@ -3128,12 +3164,12 @@
       "history": [
         {
           "date": "2026-12-17",
-          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. If you have a Shelly Cloud account, change that password. Using a Shelly without the cloud isn't affected.",
-          "source": "https://community.shelly.cloud/announcement/64-%E2%9A%A0%EF%B8%8F-security-notice-security-updates-and-cloud-api-integrations/",
+          "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. Shelly thinks fewer than 1% of accounts may be affected, but everyone with an account must set a new password. If you use Google Home with Shelly, reconnect it. Using a Shelly without the cloud isn't affected.",
+          "source": "https://community.shelly.cloud/topic/16312-update-on-the-shelly-cloud-security-incident/",
           "alert": {
             "title": "Shelly Cloud data breach",
             "affects": "Shelly Cloud accounts. Shellys used without the cloud aren't affected.",
-            "status": "Change your Shelly Cloud password, and any other account that used the same one."
+            "status": "Old passwords no longer work. Set a new one, and change any other account that used the same one."
           }
         }
       ],
@@ -3201,6 +3237,16 @@
       "summary": "Runs locally, and Philips says the lights stay under your control when the internet is down. The bulbs can also move to another Zigbee hub.",
       "owner_review": null,
       "history": [
+        {
+          "date": "2026-12-10",
+          "text": "In December 2026, researchers published 14 flaws in the Hue Bridge and Hue Bridge Pro. The worst could let someone get past the login or, on the Pro, run their own code. An attacker would need to be on your network first. Updates fix all of them.",
+          "source": "https://hueblog.com/2026/12/11/philips-hue-fixes-security-vulnerabilities-in-the-hue-bridge-and-hue-bridge-pro/",
+          "alert": {
+            "title": "Philips Hue Bridge flaws",
+            "affects": "Hue Bridge Pro and the square Hue Bridge (v2)",
+            "status": "Fixed. In the Hue app, go to Settings, then Software update, and install version 6.7 or later."
+          }
+        },
         {
           "date": "2023-09-21",
           "text": "In 2023, Philips Hue said it would start requiring an account. Before that, you could use it at home without one.",
@@ -3966,7 +4012,22 @@
       },
       "summary": "Home Assistant connects over Bluetooth if it's close enough, so you don't need a SwitchBot hub. If it isn't, get a hub that supports Matter: Hub 2, Hub 3 or Hub Mini Matter. The older Hub Mini isn't covered here, and neither are cameras or vacuums.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-10-09",
+          "text": "In October 2026, researchers showed that someone within Bluetooth range could unlock some SwitchBot locks by copying and changing a keypad signal. SwitchBot has fixed it. Update the app, the lock and the keypad.",
+          "source": "https://neodyme.io/en/advisories/cve-2026-8374/",
+          "title_words": [
+            "lock",
+            "keypad"
+          ],
+          "alert": {
+            "title": "SwitchBot lock flaw",
+            "affects": "SwitchBot Lock, Lock Lite, Lock Pro, Lock Ultra and Lock WiFi, plus the Keypad, Keypad Touch, Keypad Vision and Keypad Vision Pro",
+            "status": "Fixed in Lock and Lock Lite 7.7, Lock Pro 3.7, Lock Ultra 2.8, Lock WiFi 15.21, Keypad and Keypad Touch 2.9, Keypad Vision 2.5, Keypad Vision Pro 1.0 and app 9.18, or later."
+          }
+        }
+      ],
       "keywords": [
         "switchbot",
         "curtain",
@@ -7141,7 +7202,13 @@
       },
       "summary": "The community add-on works with many models, but usually through Dreame's cloud. Dreame is adding Matter to some models, so check yours before you buy.",
       "owner_review": null,
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-21",
+          "text": "In December 2026, Dreame pulled out of the CES trade show amid reports of money trouble and unpaid suppliers. Dreame says it isn't insolvent, and I found no sign that its app is closing. The app and most Home Assistant setups need a Dreame account, so keep that in mind before you buy.",
+          "source": "https://www.matteralpha.com/industry-news/dreame-ces-2027-matter-robot-vacuum-cloud-dependency"
+        }
+      ],
       "keywords": [
         "robot vacuum",
         "vacuum",
