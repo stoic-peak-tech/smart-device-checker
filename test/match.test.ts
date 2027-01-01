@@ -300,7 +300,7 @@ describe("notes that affect only some models", () => {
     ["Reolink 4K PoE Security Camera", "6522345", ["RLC-410W"]],
     ["Reolink 4K PoE Security Camera", "B0ABCD1234", ["RLC-410W"]],
     ["Kasa Smart Plug Mini 15A, EP25P4, 4-Pack", undefined, ["EP25"]],
-    ["Kasa Smart Plug HS103P4, Smart Wi-Fi Outlet", undefined, []],
+    ["Kasa Smart Plug KP105, Smart Wi-Fi Outlet", undefined, []],
     ["TP-Link Tapo C120 2K Security Camera", undefined, ["C200"]],
     ["TP-Link Tapo C210 Pan Tilt Security Camera", undefined, ["C325WB"]],
     ["TP-Link Tapo C225 Pan Tilt Security Camera", undefined, []],
@@ -309,9 +309,20 @@ describe("notes that affect only some models", () => {
     ["Govee Smart Plug 15A, WiFi Bluetooth Outlet", "H5080", ["everyone"]],
   ];
   for (const [title, model, want] of cases) it(`${title} ${model ?? ""}`, () => expect(notes(title, model)).toEqual(want));
-  it("names each model in the note itself", () => {
-    for (const d of devices) for (const h of d.history) for (const m of h.models ?? []) expect(h.text).toContain(m);
+  it("names each model in the note or its alert", () => {
+    for (const d of devices) for (const h of d.history) for (const m of h.models ?? []) expect(`${h.text} ${h.alert?.affects ?? ""}`).toContain(m);
   });
+});
+
+describe("notes that affect only one kind of product on a card", () => {
+  const card = devices.find((d) => d.id === "switchbot")!;
+  const note = { date: "2026-10-09", text: "A lock flaw", source: "https://example.com", title_words: ["lock", "keypad"] };
+  const shown = (title: string, brand?: string) => notesFor({ ...card, history: [note] }, { title, brand }).length === 1;
+  for (const title of ["SwitchBot Lock Pro", "SwitchBot Smart Lock Ultra, Fingerprint Door Lock", "SwitchBot Keypad Touch", "SwitchBot Smart Locks 2-Pack"])
+    it(`shows it for ${title}`, () => expect(shown(title)).toBe(true));
+  for (const title of ["SwitchBot Curtain 3", "SwitchBot Blind Tilt", "SwitchBot Hub 2", "SwitchBot Alarm Clock"])
+    it(`leaves it out for ${title}`, () => expect(shown(title)).toBe(false));
+  it("reads the title without the brand in it", () => expect(shown("Lock Pro", "SwitchBot")).toBe(true));
 });
 
 describe("similar products with less lock-in", () => {
