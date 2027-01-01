@@ -49,6 +49,7 @@ const ALSO_NOT_A_MODEL = /^(ip\d\d|h26\d|a[cx]\d+|usb\d+|b0[a-z0-9]{8})$/;
 /**
  * The notes worth showing for the product on the page.
  * A note about certain models is left out only when the page clearly names a different one. If we can't tell, it stays.
+ * A note with title words, such as "lock", is shown only when the title has one of them.
  */
 export function notesFor(device: Device, p: Product): Device["history"] {
   const text = `${fullTitle(p)} ${p.model ?? ""}`;
@@ -59,7 +60,11 @@ export function notesFor(device: Device, p: Product): Device["history"] {
     .split(/[\s,()|/]+/)
     .map(squash)
     .some((w) => /^[a-z]{1,4}\d{2,4}[a-z0-9]*$/.test(w) && !NOT_A_MODEL.test(w) && !ALSO_NOT_A_MODEL.test(w));
-  return device.history.filter((h) => !h.models || h.models.some(names) || !namesAModel);
+  const title = fullTitle(p);
+  const hasWord = (word: string) => new RegExp(`\\b${word}s?\\b`, "i").test(title);
+  return device.history.filter(
+    (h) => (!h.models || h.models.some(names) || !namesAModel) && (!h.title_words || h.title_words.some(hasWord)),
+  );
 }
 
 function sharesBrand(brand: string, title: string): boolean {

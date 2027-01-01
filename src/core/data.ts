@@ -12,8 +12,8 @@ export interface Device {
   verdicts: { offline: string; lock_in: string; home_assistant: string };
   lock_in_points: number;
   summary: string;
-  /** `models` is there when the news affects only some models. */
-  history: { date: string; text: string; source: string; models?: string[] }[];
+  /** `models` is there when the news affects only some models, and `title_words` when it affects only one kind of product on the card. */
+  history: { date: string; text: string; source: string; models?: string[]; title_words?: string[]; alert?: { affects: string } }[];
   /** Similar products with low lock-in, picked by hand. */
   alternatives?: { ids: string[]; note?: string };
   video_at_home?: { verdict: string; note: string };
