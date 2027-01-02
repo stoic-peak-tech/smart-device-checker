@@ -1,6 +1,6 @@
 {
-  "version": "0.11",
-  "updated": "2027-01-01",
+  "version": "0.12",
+  "updated": "2027-01-02",
   "lock_in_weights": {
     "smart_control_needs_cloud": 4,
     "account_required": 2,
@@ -28,6 +28,7 @@
       "level": "model",
       "brand": "SONOFF",
       "name": "S31 Lite zb smart plug",
+      "kinds": ["light"],
       "models": [
         "S31ZB"
       ],
@@ -88,7 +89,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "SONOFF takes reports of security problems and publishes notices about them. No promised end date found.",
+        "updates_source": "https://sonoff.tech/pages/security-response-center"
       }
     },
     {
@@ -96,6 +99,7 @@
       "level": "line",
       "brand": "SONOFF",
       "name": "Wi-Fi switches and plugs that use eWeLink",
+      "kinds": ["light"],
       "models": [
         "S26R2",
         "BASICR2",
@@ -132,7 +136,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://apps.apple.com/us/app/ewelink/id1035163158",
+          "checked": "2027-01-02",
+          "note": "Basic control and schedules are free. Paid plans in the eWeLink app add extras"
         }
       },
       "summary": "The community add-on can control most of these over your own network. Its author says local control isn't always stable and suggests keeping the cloud as a backup. SONOFF's Zigbee and Matter models are simpler.",
@@ -155,7 +161,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "SONOFF takes reports of security problems and publishes notices about them. No promised end date found.",
+        "updates_source": "https://sonoff.tech/pages/security-response-center"
       },
       "alternatives": {
         "ids": [
@@ -169,6 +177,7 @@
       "level": "model",
       "brand": "Schlage",
       "name": "Z-Wave touchscreen deadbolt",
+      "kinds": ["lock"],
       "models": [
         "BE469"
       ],
@@ -247,6 +256,7 @@
       "level": "model",
       "brand": "Bond",
       "name": "Bridge",
+      "kinds": ["hub"],
       "models": [],
       "ha_integration": "bond",
       "verdicts": {
@@ -301,7 +311,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Bond says it fixes security flaws through updates in its app. No promised end date found.",
+        "updates_source": "https://bondhome.io/wp-content/uploads/2020/05/OLIBRA-Security-Whitepaper.pdf"
       }
     },
     {
@@ -309,6 +321,7 @@
       "level": "line",
       "brand": "BroadLink",
       "name": "RM4 universal remotes",
+      "kinds": ["hub"],
       "models": [
         "RM4 mini",
         "RM4 pro"
@@ -369,7 +382,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "BroadLink has a way to report security problems. No promised end date found.",
+        "updates_source": "https://www.ibroadlink.com/vulnerability_disclosure_policy"
       }
     },
     {
@@ -377,6 +392,7 @@
       "level": "line",
       "brand": "Govee",
       "name": "Lights with LAN Control",
+      "kinds": ["light"],
       "models": [
         "H6078",
         "H6167",
@@ -728,6 +744,7 @@
       "level": "model",
       "brand": "eufy",
       "name": "Video Doorbell E340 with HomeBase 3",
+      "kinds": ["camera"],
       "models": [
         "T8214",
         "T8030"
@@ -808,6 +825,7 @@
       "level": "model",
       "brand": "eufy",
       "name": "Video Doorbell C30",
+      "kinds": ["camera"],
       "models": [
         "T8224"
       ],
@@ -888,6 +906,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Smart locks with Matter",
+      "kinds": ["lock"],
       "models": [
         "E30",
         "E31",
@@ -900,10 +919,8 @@
         "lock_in": "Low",
         "home_assistant": "Locally"
       },
-      "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_points": 2,
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -912,10 +929,10 @@
           "note": "Owners add it to Home Assistant through Matter"
         },
         "account_required": {
-          "value": "unknown",
-          "source": "https://service.eufy.com/expertsecure-system/article-description/eufy-Smart-Locks-Matter-Functionality-FAQ",
-          "checked": "2026-12-27",
-          "note": "eufy's help page doesn't say whether you need the app and an account first"
+          "value": true,
+          "source": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Do-I-Add-My-Smart-Lock-to-Apple-HomeKit-Amazon-Alexa-or-Google-Assistant",
+          "checked": "2027-01-02",
+          "note": "eufy says to set the lock up in its app first, and the app needs an account"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -961,6 +978,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Smart Lock C210 and C220",
+      "kinds": ["lock"],
       "models": [
         "T8502",
         "T8506"
@@ -993,7 +1011,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://www.eufy.com/collections/smart-lock",
+          "checked": "2027-01-02",
+          "note": "eufy says managing access and seeing who came and went has no monthly fee"
         }
       },
       "summary": "The keypad and key work without the internet, but the app needs eufy's cloud. The add-on we checked can only show whether it's locked. eufy's newer locks with Matter are a better fit.",
@@ -1032,6 +1052,7 @@
       "level": "model",
       "brand": "Dyson",
       "name": "Wi-Fi air purifier, type 520",
+      "kinds": ["air"],
       "models": [
         "520"
       ],
@@ -1086,7 +1107,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Dyson's UK site promises security updates for this model until December 31, 2031. No separate promise found for the US.",
+        "updates_source": "https://www.dyson.co.uk/support/air-treatment/purifiers/pure-cool-desk"
       }
     },
     {
@@ -1094,6 +1117,7 @@
       "level": "line",
       "brand": "Levoit",
       "name": "Air purifiers and humidifiers with the VeSync app",
+      "kinds": ["air"],
       "models": [],
       "ha_integration": "vesync",
       "verdicts": {
@@ -1151,7 +1175,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "VeSync, Levoit's parent company, has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://security.vesync.com"
       }
     },
     {
@@ -1159,6 +1185,7 @@
       "level": "line",
       "brand": "Winix",
       "name": "Air purifiers with Wi-Fi",
+      "kinds": ["air"],
       "models": [],
       "ha_integration": "winix (community)",
       "verdicts": {
@@ -1208,7 +1235,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Winix and didn't find one. No promised end date found."
       }
     },
     {
@@ -1216,6 +1244,7 @@
       "level": "line",
       "brand": "Coway",
       "name": "Airmega air purifiers with Wi-Fi",
+      "kinds": ["air"],
       "models": [],
       "ha_integration": "coway (community)",
       "verdicts": {
@@ -1271,7 +1300,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Coway says its products get security updates for five years from release.",
+        "updates_source": "https://iocare.coway.com/security_reporting/"
       }
     },
     {
@@ -1279,6 +1310,7 @@
       "level": "model",
       "brand": "Trane",
       "name": "XL824 thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "XL824"
       ],
@@ -1333,7 +1365,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Trane says the XL824 installs updates by itself when it's online. No promised end date found.",
+        "updates_source": "https://support.tranehome.com/hc/en-us/articles/38503175622413-Cybersecurity-Best-Practices-for-Trane-Home-and-Trane-WiFi-Enabled-Smart-Thermostats"
       },
       "alternatives": {
         "ids": [
@@ -1348,6 +1382,7 @@
       "level": "line",
       "brand": "Ring",
       "name": "Doorbells and cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "ring",
       "verdicts": {
@@ -1387,6 +1422,7 @@
       "history": [
         {
           "date": "2026-12-20",
+          "tag": "Alert: updates ending for some older models",
           "text": "Ring's promised security updates end in 2026 for the 1st gen Spotlight Cam. They end in 2027 for the Video Doorbell 3 and 3 Plus, 1st gen Indoor Cam and Car Cam. Check Ring's list before buying one used.",
           "source": "https://ring.com/support/articles/ri2p1/Information-on-Ring-Devices-Software-Security-Updates",
           "alert": {
@@ -1438,6 +1474,7 @@
       "level": "line",
       "brand": "Ring",
       "name": "Alarm security kits",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "ring-mqtt (community)",
       "verdicts": {
@@ -1490,7 +1527,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Ring promises security updates for its alarm base stations until at least December 31, 2031, or four years after you buy one new from Ring or Amazon, if that's later.",
+        "updates_source": "https://ring.com/support/articles/ri2p1/Information-on-Ring-Devices-Software-Security-Updates"
       }
     },
     {
@@ -1498,6 +1537,7 @@
       "level": "line",
       "brand": "Kidde",
       "name": "Smoke and CO alarms with Ring",
+      "kinds": ["alarm"],
       "models": [
         "RGCUAR-RW",
         "RGSAR-RW",
@@ -1556,7 +1596,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Kidde takes reports of security problems and publishes notices about them. Ring's list of promised update dates doesn't include these alarms.",
+        "updates_source": "https://www.kiddeglobalsolutions.com/product-security"
       }
     },
     {
@@ -1564,6 +1606,7 @@
       "level": "line",
       "brand": "X-Sense",
       "name": "Smoke, CO and leak alarms with the X-Sense app",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "xsense (community)",
       "verdicts": {
@@ -1593,7 +1636,7 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "note": "X-Sense sells optional plans with extra alerts. We haven't found a page that says what stays free"
         }
       },
       "summary": "Phone alerts need X-Sense's cloud. The community add-on needs your login and its author says it isn't ready to rely on yet. Many X-Sense alarms have no app at all, so there's nothing to connect.",
@@ -1617,7 +1660,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "X-Sense has a way to report security problems. No promised end date found.",
+        "updates_source": "https://www.x-sense.com/pages/vulnerability-report"
       }
     },
     {
@@ -1625,6 +1670,7 @@
       "level": "line",
       "brand": "Google Nest",
       "name": "Doorbells and cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "nest",
       "verdicts": {
@@ -1663,6 +1709,7 @@
       "history": [
         {
           "date": "2026-11-20",
+          "tag": "Alert: the Nest app closes January 25, 2027",
           "text": "The Nest app closes January 25, 2027, and older cameras move to the Google Home app. Download any saved clips first. If you still use an old Nest account, move it to a Google Account.",
           "source": "https://support.google.com/googlehome/answer/18959693",
           "alert": {
@@ -1714,6 +1761,7 @@
       "level": "model",
       "brand": "Google Nest",
       "name": "Learning Thermostat (4th gen)",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -1785,6 +1833,7 @@
       "level": "line",
       "brand": "Blink",
       "name": "Cameras and doorbells",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "blink",
       "verdicts": {
@@ -1864,6 +1913,7 @@
       "level": "line",
       "brand": "Arlo",
       "name": "Cameras and doorbells",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "aarlo (community)",
       "verdicts": {
@@ -1942,6 +1992,7 @@
       "level": "line",
       "brand": "SimpliSafe",
       "name": "Cameras and doorbells",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "simplisafe",
       "verdicts": {
@@ -2003,7 +2054,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "SimpliSafe's UK site promises at least three years of security updates from when a product first went on sale there. No separate promise found for the US.",
+        "updates_source": "https://www.simplisafe.co.uk/legal/statement-of-compliance"
       },
       "alternatives": {
         "ids": [
@@ -2019,6 +2072,7 @@
       "level": "line",
       "brand": "SimpliSafe",
       "name": "Alarm systems",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "simplisafe",
       "verdicts": {
@@ -2072,7 +2126,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "SimpliSafe's UK site promises at least three years of security updates from when a product first went on sale there. No separate promise found for the US.",
+        "updates_source": "https://www.simplisafe.co.uk/legal/statement-of-compliance"
       }
     },
     {
@@ -2080,6 +2136,7 @@
       "level": "line",
       "brand": "Abode",
       "name": "Home security systems",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "abode",
       "verdicts": {
@@ -2087,7 +2144,7 @@
         "lock_in": "High",
         "home_assistant": "Through the cloud"
       },
-      "lock_in_points": 8,
+      "lock_in_points": 9,
       "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
@@ -2108,8 +2165,10 @@
           "note": "None found. The source shows how Home Assistant connects instead"
         },
         "core_features_need_subscription": {
-          "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "value": "partly",
+          "source": "https://help.goabode.com/en/articles/8929062-plans-faq",
+          "checked": "2027-01-02",
+          "note": "Control, live video and alerts are free. Automations and recorded clips need a paid plan"
         }
       },
       "summary": "Home Assistant can arm and disarm it, read the sensors and control locks and lights connected to it, but only through Abode's cloud.",
@@ -2130,7 +2189,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Abode says it has fixed flaws that researchers reported. No promised end date found.",
+        "updates_source": "https://goabode.com/?p=35270"
       }
     },
     {
@@ -2138,6 +2199,7 @@
       "level": "line",
       "brand": "Wyze",
       "name": "Cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "docker-wyze-bridge (community)",
       "verdicts": {
@@ -2215,6 +2277,7 @@
       "level": "model",
       "brand": "Wyze",
       "name": "Plug",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "wyzeapi (community)",
       "verdicts": {
@@ -2245,7 +2308,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://wyze.com/blogs/smart-home/why-wyze-doesn-t-lock-you-into-subscriptions",
+          "checked": "2027-01-02",
+          "note": "Wyze says most of its devices don't need a subscription for the essentials"
         }
       },
       "summary": "The button on the plug works without the internet, but the app doesn't. The community add-on for Home Assistant goes through Wyze's cloud, and its author warns that access could be cut off at any time.",
@@ -2282,6 +2347,7 @@
       "level": "line",
       "brand": "Reolink",
       "name": "Wired and plug-in cameras",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "reolink",
       "verdicts": {
@@ -2320,6 +2386,7 @@
       "history": [
         {
           "date": "2024-12-18",
+          "tag": "Alert: flaws in five older models",
           "text": "The US government lists flaws in five older Reolink cameras as used in real attacks: RLC-410W, RLC-422W, RLC-511W, C1 Pro and C2 Pro. If you have one, update it, or replace it if there's no update.",
           "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2019-11001",
           "models": [
@@ -2369,6 +2436,7 @@
       "level": "model",
       "brand": "Reolink",
       "name": "Battery Video Doorbell (2nd Gen)",
+      "kinds": ["camera"],
       "models": [],
       "ha_integration": "reolink",
       "verdicts": {
@@ -2442,6 +2510,7 @@
       "level": "line",
       "brand": "ecobee",
       "name": "Smart thermostats with HomeKit",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "homekit_controller or ecobee",
       "verdicts": {
@@ -2511,6 +2580,7 @@
       "level": "line",
       "brand": "Honeywell Home",
       "name": "Thermostats that use Total Connect Comfort",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "honeywell",
       "verdicts": {
@@ -2566,7 +2636,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Resideo, which makes Honeywell Home products, has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.resideo.com/us/en/responsible-disclosure/"
       },
       "alternatives": {
         "ids": [
@@ -2583,6 +2655,7 @@
       "level": "model",
       "brand": "Honeywell Home",
       "name": "X8S Smart Thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "X8S"
       ],
@@ -2641,7 +2714,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Resideo, which makes Honeywell Home products, has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.resideo.com/us/en/responsible-disclosure/"
       }
     },
     {
@@ -2649,6 +2724,7 @@
       "level": "model",
       "brand": "Honeywell Home",
       "name": "X2S Smart Thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "RTH2CWF"
       ],
@@ -2708,7 +2784,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Resideo, which makes Honeywell Home products, has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.resideo.com/us/en/responsible-disclosure/"
       }
     },
     {
@@ -2716,6 +2794,7 @@
       "level": "line",
       "brand": "Sensi",
       "name": "Smart and Touch thermostats with HomeKit",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "homekit_controller",
       "verdicts": {
@@ -2724,9 +2803,7 @@
         "home_assistant": "Locally"
       },
       "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -2735,10 +2812,10 @@
           "note": "Home Assistant can connect to HomeKit devices directly"
         },
         "account_required": {
-          "value": "unknown",
-          "source": "https://sensi.emerson.com/en-us/support/sensi-thermostat-compatible-to-apple-homekit",
-          "checked": "2026-12-27",
-          "note": "Sensi's page doesn't say whether you need an account before pairing with HomeKit"
+          "value": false,
+          "source": "https://sensi.copeland.com/en-us/support/install-thermostat-without-homekit",
+          "checked": "2027-01-02",
+          "note": "Sensi says you can set it up through Apple Home without an account. Its own app's features need one"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -2780,7 +2857,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Copeland, which makes Sensi, has a way to report security problems. No promised end date found.",
+        "updates_source": "https://www.copeland.com/en-us/product-security-resources"
       }
     },
     {
@@ -2788,6 +2867,7 @@
       "level": "line",
       "brand": "Sensi",
       "name": "Touch 2 and Lite",
+      "kinds": ["thermostat"],
       "models": [
         "ST76",
         "1F96U",
@@ -2846,7 +2926,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Copeland, which makes Sensi, has a way to report security problems. No promised end date found.",
+        "updates_source": "https://www.copeland.com/en-us/product-security-resources"
       },
       "alternatives": {
         "ids": [
@@ -2861,6 +2943,7 @@
       "level": "line",
       "brand": "Mysa",
       "name": "Thermostats for electric heat and mini-splits",
+      "kinds": ["thermostat"],
       "models": [],
       "ha_integration": "homekit_controller, or mysa_local (community)",
       "verdicts": {
@@ -2891,7 +2974,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://getmysa.com/en-us/pages/thermostats/mysa-baseboard",
+          "checked": "2027-01-02",
+          "note": "Mysa says its app is free, with no subscriptions"
         }
       },
       "summary": "Many models work without an account or the internet through HomeKit. The Baseboard V3 only works through Mysa's cloud, so check the version before you buy.",
@@ -2921,7 +3006,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Mysa has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://getmysa.com/pages/security-policy"
       }
     },
     {
@@ -2929,6 +3016,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Kasa and Tapo with Matter",
+      "kinds": ["light"],
       "models": [
         "KP125M"
       ],
@@ -3002,6 +3090,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Kasa and Tapo plugs, switches and bulbs without Matter",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "tplink",
       "verdicts": {
@@ -3042,6 +3131,7 @@
       "history": [
         {
           "date": "2026-12-21",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In December 2026, TP-Link fixed two flaws in the Kasa EP25 plug (version 2.6). An attacker would need to be on your network and already have access to the plug. Install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5443/",
           "models": [
@@ -3055,6 +3145,7 @@
         },
         {
           "date": "2026-10-14",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In October 2026, TP-Link reported a flaw that could let someone on your network control some Kasa devices without a password. In some cases it could also expose your account details. Install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5342/",
           "models": [
@@ -3125,6 +3216,7 @@
       "level": "line",
       "brand": "Shelly",
       "name": "Wi-Fi relays, plugs and switches",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "shelly",
       "verdicts": {
@@ -3164,6 +3256,7 @@
       "history": [
         {
           "date": "2026-12-17",
+          "tag": "Alert: cloud accounts breached in December 2026",
           "text": "In December 2026, someone broke into Shelly's cloud and copied account data, including emails and scrambled passwords. Shelly thinks fewer than 1% of accounts may be affected, but everyone with an account must set a new password. If you use Google Home with Shelly, reconnect it. Using a Shelly without the cloud isn't affected.",
           "source": "https://community.shelly.cloud/topic/16312-update-on-the-shelly-cloud-security-incident/",
           "alert": {
@@ -3190,7 +3283,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Shelly's UK documents promise at least five years of security updates per model, such as the 1 Gen3 until December 5, 2030. No separate promise found for the US.",
+        "updates_source": "https://us.shelly.com/blogs/documentation/device-compliance"
       }
     },
     {
@@ -3198,6 +3293,7 @@
       "level": "line",
       "brand": "Philips Hue",
       "name": "Bridge and lights",
+      "kinds": ["light", "hub"],
       "models": [],
       "ha_integration": "hue",
       "verdicts": {
@@ -3239,6 +3335,7 @@
       "history": [
         {
           "date": "2026-12-10",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In December 2026, researchers published 14 flaws in the Hue Bridge and Hue Bridge Pro. The worst could let someone get past the login or, on the Pro, run their own code. An attacker would need to be on your network first. Updates fix all of them.",
           "source": "https://hueblog.com/2026/12/11/philips-hue-fixes-security-vulnerabilities-in-the-hue-bridge-and-hue-bridge-pro/",
           "alert": {
@@ -3282,6 +3379,7 @@
       "level": "line",
       "brand": "Lutron",
       "name": "Caseta switches and dimmers with the Smart Hub",
+      "kinds": ["light"],
       "models": [
         "L-BDG2-WH",
         "L-BDGPRO2-WH"
@@ -3342,7 +3440,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Lutron promises critical security updates until two years after it retires a system. Caséta is still listed as active, so there's no end date yet.",
+        "updates_source": "https://assets.lutron.com/a/documents/lutron_residential_product_lifecycle_policy.pdf"
       }
     },
     {
@@ -3350,6 +3450,7 @@
       "level": "line",
       "brand": "LIFX",
       "name": "Wi-Fi lights",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "lifx",
       "verdicts": {
@@ -3404,7 +3505,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "LIFX takes reports of security problems, but not for discontinued lights that no longer get updates. No promised end date found.",
+        "updates_source": "https://lifx.com/pages/privacy-security"
       }
     },
     {
@@ -3412,6 +3515,7 @@
       "level": "line",
       "brand": "Nanoleaf",
       "name": "Shapes, Lines, Elements, Canvas and Light Panels",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "nanoleaf",
       "verdicts": {
@@ -3468,7 +3572,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Nanoleaf promises at least five years of updates from launch, and longer while a product is still sold. Canvas and the original Light Panels are retired and get only occasional updates.",
+        "updates_source": "https://support.nanoleaf.me/hc/en-us/articles/34733320939028-FAQ-Warranty-Nanoleaf-Product-Support-Security"
       }
     },
     {
@@ -3476,6 +3582,7 @@
       "level": "line",
       "brand": "Linkind",
       "name": "Wi-Fi bulbs without Matter",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "aidot",
       "verdicts": {
@@ -3531,7 +3638,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "AiDot, which runs the Linkind app, has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://aidot.com/vulnerability-disclosure-policy"
       },
       "alternatives": {
         "ids": [
@@ -3545,6 +3654,7 @@
       "level": "line",
       "brand": "WiZ",
       "name": "Wi-Fi lights and plugs",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "wiz",
       "verdicts": {
@@ -3612,6 +3722,7 @@
       "level": "line",
       "brand": "GE Cync",
       "name": "Lights and plugs with Matter",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -3671,7 +3782,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "GE Lighting has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.gelighting.com/node/7491"
       }
     },
     {
@@ -3679,6 +3792,7 @@
       "level": "line",
       "brand": "GE Cync",
       "name": "Lights and plugs without Matter",
+      "kinds": ["light"],
       "models": [
         "93128982"
       ],
@@ -3735,7 +3849,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "GE Lighting has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.gelighting.com/node/7491"
       },
       "alternatives": {
         "ids": [
@@ -3750,6 +3866,7 @@
       "level": "line",
       "brand": "Meross",
       "name": "Plugs and switches with Matter or HomeKit",
+      "kinds": ["light"],
       "models": [
         "MSS115",
         "MSS315"
@@ -3813,7 +3930,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Meross has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.meross.com/en-gc/security-advisory-policy"
       }
     },
     {
@@ -3821,6 +3940,7 @@
       "level": "line",
       "brand": "Meross",
       "name": "Plugs and switches without Matter or HomeKit",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "meross_lan (community)",
       "verdicts": {
@@ -3874,7 +3994,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Meross has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.meross.com/en-gc/security-advisory-policy"
       },
       "alternatives": {
         "ids": [
@@ -3889,6 +4011,7 @@
       "level": "line",
       "brand": "Gosund, Treatlife, Feit and others",
       "name": "Wi-Fi plugs, lights and switches that use Tuya",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "tuya",
       "verdicts": {
@@ -3961,7 +4084,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "It depends on the brand on the box. Feit Electric takes reports of security problems. We found no promised end date for Feit, Gosund or Treatlife.",
+        "updates_source": "https://www.feit.com/pages/security-responsible-disclosure-of-vulnerabilities"
       },
       "alternatives": {
         "ids": [
@@ -3977,6 +4102,7 @@
       "level": "line",
       "brand": "SwitchBot",
       "name": "Bots, curtains, locks, sensors and Matter hubs",
+      "kinds": ["light", "lock", "alarm", "hub"],
       "models": [],
       "ha_integration": "switchbot",
       "verdicts": {
@@ -4007,7 +4133,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://apps.apple.com/us/app/switchbot/id1087374760",
+          "checked": "2027-01-02",
+          "note": "Its paid plans are for cameras, which this card doesn't cover"
         }
       },
       "summary": "Home Assistant connects over Bluetooth if it's close enough, so you don't need a SwitchBot hub. If it isn't, get a hub that supports Matter: Hub 2, Hub 3 or Hub Mini Matter. The older Hub Mini isn't covered here, and neither are cameras or vacuums.",
@@ -4015,6 +4143,7 @@
       "history": [
         {
           "date": "2026-10-09",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In October 2026, researchers showed that someone within Bluetooth range could unlock some SwitchBot locks by copying and changing a keypad signal. SwitchBot has fixed it. Update the app, the lock and the keypad.",
           "source": "https://neodyme.io/en/advisories/cve-2026-8374/",
           "title_words": [
@@ -4052,7 +4181,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "SwitchBot says it supports its software for two years, but the list of end dates names only a robot vacuum. No end date found for the products on this card.",
+        "updates_source": "https://us.switch-bot.com/pages/switchbot-vulnerability-disclosure-policy"
       }
     },
     {
@@ -4060,6 +4191,7 @@
       "level": "line",
       "brand": "YoLink",
       "name": "Leak, door and temperature sensors, valves and other devices",
+      "kinds": ["alarm", "water"],
       "models": [],
       "ha_integration": "yolink",
       "verdicts": {
@@ -4118,7 +4250,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "YoLink's maker promises at least 10 years of updates for some models, but its policy lists only two. Check whether yours is one of them.",
+        "updates_source": "http://www.yodosmart.com/Vulnerability%20Disclosure%20Policy&Product%20Security%20Support%20Policy.pdf"
       },
       "alternatives": {
         "ids": [
@@ -4132,6 +4266,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Hubs M2, M3, M100 and M200",
+      "kinds": ["hub"],
       "models": [],
       "ha_integration": "matter or homekit_controller",
       "verdicts": {
@@ -4162,7 +4297,7 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "note": "Aqara sells optional plans in its app. We haven't found a page that says what stays free"
         }
       },
       "summary": "Connects your Aqara devices to Home Assistant inside your home, through Matter or HomeKit. If you have a Zigbee radio, many Aqara sensors can skip the hub and the account.",
@@ -4189,7 +4324,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Aqara's UK promise for the M2, M3 and M100 ended December 31, 2026. In Australia it promises the M200 at least five years from launch. No separate promise found for the US.",
+        "updates_source": "https://www.aqara.com/en/security-certifications/"
       }
     },
     {
@@ -4197,6 +4334,7 @@
       "level": "model",
       "brand": "Aqara",
       "name": "Doorbell Camera Hub G410",
+      "kinds": ["camera", "hub"],
       "models": [
         "G410"
       ],
@@ -4268,7 +4406,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Aqara's UK promise ended December 31, 2026. In Australia it promises at least five years from launch. No separate promise found for the US.",
+        "updates_source": "https://www.aqara.com/en/security-certifications/"
       }
     },
     {
@@ -4276,6 +4416,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Zigbee door, motion, leak and temperature sensors",
+      "kinds": ["alarm"],
       "models": [],
       "ha_integration": "zha or mqtt (Zigbee2MQTT)",
       "verdicts": {
@@ -4334,7 +4475,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Aqara's UK promise for its door, leak and temperature sensors ended December 31, 2026. No separate promise found for the US.",
+        "updates_source": "https://www.aqara.com/en/security-certifications/"
       }
     },
     {
@@ -4342,6 +4485,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Smart locks U200, U300 and U400",
+      "kinds": ["lock"],
       "models": [
         "U200",
         "U300",
@@ -4405,7 +4549,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Aqara's UK promise for the U200 ended December 31, 2026. In Australia it promises at least one year from launch for the U300 and three for the U400. No US promise found.",
+        "updates_source": "https://www.aqara.com/en/security-certifications/"
       }
     },
     {
@@ -4413,6 +4559,7 @@
       "level": "line",
       "brand": "Aqara",
       "name": "Smart locks U50 and U100",
+      "kinds": ["lock"],
       "models": [
         "U100"
       ],
@@ -4470,7 +4617,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "In Australia, Aqara promises updates for at least one year from launch for the U50 and five years for the U100. No separate promise found for the US.",
+        "updates_source": "https://www.aqara.com/en/security-certifications/"
       }
     },
     {
@@ -4478,6 +4627,7 @@
       "level": "model",
       "brand": "Aqara",
       "name": "Thermostat Hub W200",
+      "kinds": ["thermostat", "hub"],
       "models": [
         "SRT-A06E"
       ],
@@ -4538,7 +4688,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Aqara promises at least two years of updates from launch for some models, but we didn't find the W200 on its lists.",
+        "updates_source": "https://www.aqara.com/en/security-certifications/"
       }
     },
     {
@@ -4546,6 +4698,7 @@
       "level": "line",
       "brand": "Third Reality",
       "name": "Zigbee sensors, plugs and switches",
+      "kinds": ["light", "alarm"],
       "models": [],
       "ha_integration": "zha or mqtt (Zigbee2MQTT)",
       "verdicts": {
@@ -4608,7 +4761,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Third Reality publishes notes on its updates. No security policy or promised end date found.",
+        "updates_source": "https://www.thirdreality.com/pages/release-notes"
       }
     },
     {
@@ -4616,6 +4771,7 @@
       "level": "line",
       "brand": "Chamberlain and LiftMaster",
       "name": "myQ garage door openers and controls",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "none (removed in 2023.12)",
       "verdicts": {
@@ -4682,7 +4838,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Chamberlain and didn't find one. No promised end date found."
       },
       "alternatives": {
         "ids": [
@@ -4699,6 +4856,7 @@
       "level": "line",
       "brand": "Genie",
       "name": "Garage door openers with Aladdin Connect",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "aladdin_connect",
       "verdicts": {
@@ -4728,7 +4886,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://www.geniecompany.com/aladdinconnect/",
+          "checked": "2027-01-02",
+          "note": "Genie says there are no subscription fees"
         }
       },
       "summary": "The wall button and remotes work without the internet. The app and Home Assistant both go through Genie's cloud and stop when the internet does.",
@@ -4751,7 +4911,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Genie has a way to report security problems. No promised end date found.",
+        "updates_source": "https://www.geniecompany.com/genie-report-vulnerability-policy"
       },
       "alternatives": {
         "ids": [
@@ -4768,6 +4930,7 @@
       "level": "model",
       "brand": "Konnected",
       "name": "GDO blaQ garage door controller",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "esphome",
       "verdicts": {
@@ -4823,7 +4986,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "The software is open source, so updates don't depend only on Konnected. No promised end date found.",
+        "updates_source": "https://support.konnected.io/overview-and-history-of-konnected-device-firmware"
       }
     },
     {
@@ -4831,6 +4996,7 @@
       "level": "line",
       "brand": "ratgdo",
       "name": "Garage door control board",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "esphome",
       "verdicts": {
@@ -4885,7 +5051,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "The software is open source and still being worked on. No promised end date found.",
+        "updates_source": "https://github.com/ratgdo/esphome-ratgdo"
       }
     },
     {
@@ -4893,6 +5061,7 @@
       "level": "line",
       "brand": "Meross",
       "name": "Garage door controllers with HomeKit",
+      "kinds": ["garage"],
       "models": [
         "MSG100HK",
         "MSG200HK"
@@ -4904,9 +5073,7 @@
         "home_assistant": "Locally"
       },
       "lock_in_points": 0,
-      "lock_in_unknown": [
-        "account_required"
-      ],
+      "lock_in_unknown": [],
       "facts": {
         "smart_control_needs_cloud": {
           "value": false,
@@ -4915,10 +5082,10 @@
           "note": "Home Assistant connects through HomeKit, inside your home"
         },
         "account_required": {
-          "value": "unknown",
-          "source": "https://community.home-assistant.io/t/meross-smart-garage-door-opener-with-chamberlain-remote-apple-homekit-home-assistant-apple-carplay/636592",
-          "checked": "2026-12-27",
-          "note": "Owners add it to Home Assistant through HomeKit. We haven't confirmed that setup works without the Meross app"
+          "value": false,
+          "source": "https://www.meross.com/en-gc/support/FAQ/559.html",
+          "checked": "2027-01-02",
+          "note": "Meross says you can use Apple's Home app instead of its own"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -4953,7 +5120,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Meross has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://www.meross.com/en-gc/security-advisory-policy"
       }
     },
     {
@@ -4961,6 +5130,7 @@
       "level": "model",
       "brand": "Tailwind",
       "name": "iQ3 garage door controller",
+      "kinds": ["garage"],
       "models": [],
       "ha_integration": "tailwind",
       "verdicts": {
@@ -4991,7 +5161,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://gotailwind.com/products/iq3-smart-garage-controller",
+          "checked": "2027-01-02",
+          "note": "Tailwind says the app is free, with no monthly fee"
         }
       },
       "summary": "Adds smart control to the opener you have. You need a Tailwind account to set it up, then Home Assistant connects locally. It doesn't work with openers that have a white learn button (Security+ 3.0).",
@@ -5013,7 +5185,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Tailwind and didn't find one. No promised end date found."
       }
     },
     {
@@ -5021,6 +5194,7 @@
       "level": "model",
       "brand": "August",
       "name": "Wi-Fi Smart Lock (4th gen)",
+      "kinds": ["lock"],
       "models": [
         "ASL-05",
         "AUG-SL05"
@@ -5083,7 +5257,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Yale and August are sister brands. Yale has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://shopyalehome.com/pages/security-center"
       }
     },
     {
@@ -5091,6 +5267,7 @@
       "level": "model",
       "brand": "Yale",
       "name": "Assure Lock 2, Bluetooth or Wi-Fi version",
+      "kinds": ["lock"],
       "models": [
         "YRD420",
         "YRD450"
@@ -5155,7 +5332,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Yale has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://shopyalehome.com/pages/security-center"
       }
     },
     {
@@ -5163,6 +5342,7 @@
       "level": "line",
       "brand": "Kwikset",
       "name": "Halo and Halo Touch Wi-Fi locks",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "kwikset (community)",
       "verdicts": {
@@ -5221,7 +5401,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "We looked for an update policy from Kwikset and didn't find one. No promised end date found."
       },
       "alternatives": {
         "ids": [
@@ -5238,6 +5419,7 @@
       "level": "line",
       "brand": "Kwikset",
       "name": "Halo Select locks with Matter",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -5297,7 +5479,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "We looked for an update policy from Kwikset and didn't find one. No promised end date found."
       }
     },
     {
@@ -5305,6 +5488,7 @@
       "level": "line",
       "brand": "Schlage",
       "name": "Encode Wi-Fi locks",
+      "kinds": ["lock"],
       "models": [
         "BE489WB"
       ],
@@ -5379,6 +5563,7 @@
       "level": "model",
       "brand": "Schlage",
       "name": "Encode Plus",
+      "kinds": ["lock"],
       "models": [
         "BE499WB"
       ],
@@ -5450,6 +5635,7 @@
       "level": "line",
       "brand": "Ultraloq",
       "name": "Bolt locks with Matter",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -5512,7 +5698,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Ultraloq and didn't find one. No promised end date found."
       }
     },
     {
@@ -5520,6 +5707,7 @@
       "level": "line",
       "brand": "Ultraloq",
       "name": "Wi-Fi locks without Matter",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "xthings_lock (community)",
       "verdicts": {
@@ -5576,7 +5764,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Ultraloq and didn't find one. No promised end date found."
       },
       "alternatives": {
         "ids": [
@@ -5591,6 +5780,7 @@
       "level": "line",
       "brand": "Lockly",
       "name": "Zeno Series and Visage locks with Apple Home",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "homekit_controller",
       "verdicts": {
@@ -5611,9 +5801,9 @@
         },
         "account_required": {
           "value": "unknown",
-          "source": "https://9to5mac.com/?p=976555",
-          "checked": "2026-12-27",
-          "note": "The source doesn't say whether you need a Lockly account first"
+          "source": "https://pdf.lowes.com/productdocuments/1ad1f5e8-ba76-45ac-8ef3-228570eb54e4/71727935.pdf",
+          "checked": "2027-01-02",
+          "note": "The manual shows how to add it to Apple Home with a code, but doesn't say whether you need a Lockly account first"
         },
         "no_open_standard_or_local_api": {
           "value": false,
@@ -5650,7 +5840,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Lockly and didn't find one. No promised end date found."
       }
     },
     {
@@ -5658,6 +5849,7 @@
       "level": "line",
       "brand": "Lockly",
       "name": "Secure, Flex Touch, Access Touch and other older locks",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "matter",
       "verdicts": {
@@ -5688,7 +5880,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://apps.apple.com/us/app/id1408331821",
+          "checked": "2027-01-02",
+          "note": "The only paid plan listed is for the Lockly TapCom intercom"
         }
       },
       "summary": "Home Assistant needs Lockly's separate Matter Link hub. Results are mixed: some owners can lock and unlock, and others only see the status. A lock with Matter built in is a safer choice.",
@@ -5716,7 +5910,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Lockly and didn't find one. No promised end date found."
       },
       "alternatives": {
         "ids": [
@@ -5731,6 +5926,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Tapo smart locks",
+      "kinds": ["lock"],
       "models": [
         "DL100",
         "DL105",
@@ -5766,7 +5962,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://tapo.com/en/faq/670",
+          "checked": "2027-01-02",
+          "note": "Tapo says there are no extra subscription fees"
         }
       },
       "summary": "The keypad, key and Bluetooth work without the internet. Home Assistant's own TP-Link integration doesn't support them. The community add-on is new and has only been tested on the DL105.",
@@ -5808,6 +6006,7 @@
       "level": "line",
       "brand": "DESLOC",
       "name": "Smart locks with the DESLOC app",
+      "kinds": ["lock"],
       "models": [],
       "ha_integration": "desloc (community)",
       "verdicts": {
@@ -5837,7 +6036,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://desloc.com/blogs/about-smart-lock/desloc-v150-plus-self-charging-smart-lock-guide",
+          "checked": "2027-01-02",
+          "note": "DESLOC says everyday app features don't need a subscription on its V150 Plus. We didn't find a page for the others"
         }
       },
       "summary": "The keypad and key work without the internet. The app and the community add-on both go through DESLOC's cloud. The add-on is new, and its author has tested only the C100 Plus.",
@@ -5860,7 +6061,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "DESLOC has a way to report security problems and says it issues fixes. No promised end date found.",
+        "updates_source": "https://desloc.com/pages/security-center"
       },
       "alternatives": {
         "ids": [
@@ -5875,6 +6078,7 @@
       "level": "line",
       "brand": "Leviton",
       "name": "Decora Smart Wi-Fi, 2nd generation",
+      "kinds": ["light"],
       "models": [
         "D26HD",
         "D215S",
@@ -5955,6 +6159,7 @@
       "level": "line",
       "brand": "Leviton",
       "name": "Decora Smart Wi-Fi, 1st generation",
+      "kinds": ["light"],
       "models": [
         "DW15S",
         "DW6HD",
@@ -6013,7 +6218,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Leviton explains how to check for updates in its app. No promised end date found.",
+        "updates_source": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/checking-for-and-updating-firmware-on-decora-smart-wi-fi-devices"
       },
       "alternatives": {
         "ids": [
@@ -6028,6 +6235,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Tapo cameras",
+      "kinds": ["camera"],
       "models": [
         "C100",
         "C101",
@@ -6082,6 +6290,7 @@
       "history": [
         {
           "date": "2026-08-27",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In 2026, researchers found flaws in the Tapo C200 and C120 that could let someone on your network into the camera. TP-Link has fixed them, so install the latest update.",
           "source": "https://tp-link.com/us/support/faq/5248",
           "models": [
@@ -6091,6 +6300,7 @@
         },
         {
           "date": "2026-12-11",
+          "tag": "Flaw fixed: install the latest update",
           "text": "In 2026, TP-Link reported flaws in the Tapo C325WB (version 2) and C210 (version 3) that could let someone on your network watch the camera. Both are fixed, so install the latest update.",
           "source": "https://www.tp-link.com/us/support/faq/5333/",
           "models": [
@@ -6139,6 +6349,7 @@
       "level": "line",
       "brand": "TP-Link",
       "name": "Tapo battery or wired doorbells",
+      "kinds": ["camera"],
       "models": [
         "D225",
         "D235",
@@ -6221,6 +6432,7 @@
       "level": "line",
       "brand": "Govee",
       "name": "Smart plugs without Matter",
+      "kinds": ["light"],
       "models": [
         "H5080",
         "H5083"
@@ -6302,6 +6514,7 @@
       "level": "model",
       "brand": "Google Nest",
       "name": "Thermostat (2020)",
+      "kinds": ["thermostat"],
       "models": [
         "G4CVZ"
       ],
@@ -6369,6 +6582,7 @@
       "level": "line",
       "brand": "Google Nest",
       "name": "Protect smoke alarm and Nest x Yale lock",
+      "kinds": ["lock", "alarm"],
       "models": [],
       "ha_integration": "nest_protect (community)",
       "verdicts": {
@@ -6399,7 +6613,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://support.google.com/googlehome/answer/9251009?hl=en",
+          "checked": "2027-01-02",
+          "note": "Google says the lock has no monthly fee. We didn't find a page that says the same for the Protect"
         }
       },
       "summary": "The alarm and the lock's keypad work without the internet. Home Assistant's own Nest integration doesn't cover either one, so you need a community add-on that can break when Google changes something.",
@@ -6438,6 +6654,7 @@
       "level": "model",
       "brand": "Amazon",
       "name": "Smart Plug",
+      "kinds": ["light"],
       "models": [],
       "ha_integration": "alexa_devices",
       "verdicts": {
@@ -6488,7 +6705,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Amazon promises security updates until at least December 31, 2030, or four years after you buy it new from Amazon, if that's later.",
+        "updates_source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=Tq31Kx6CjGH0N8YMEf"
       },
       "alternatives": {
         "ids": [
@@ -6503,6 +6722,7 @@
       "level": "model",
       "brand": "Amazon",
       "name": "Smart Thermostat",
+      "kinds": ["thermostat"],
       "models": [
         "S6ED3R"
       ],
@@ -6557,7 +6777,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-26"
+        "checked": "2026-12-26",
+        "updates": "Amazon promises security updates until at least December 31, 2030, or four years after you buy it new from Amazon, if that's later.",
+        "updates_source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=Tq31Kx6CjGH0N8YMEf"
       },
       "alternatives": {
         "ids": [
@@ -6573,6 +6795,7 @@
       "level": "model",
       "brand": "Amazon Basics",
       "name": "Smart plug with Matter",
+      "kinds": ["light"],
       "models": [
         "HPP-A11X-MW"
       ],
@@ -6628,7 +6851,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-23"
+        "checked": "2026-12-23",
+        "updates": "Amazon's list of promised update dates covers its Amazon Smart Plug, but not this Amazon Basics one. No promised end date found.",
+        "updates_source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=Tq31Kx6CjGH0N8YMEf"
       }
     },
     {
@@ -6636,6 +6861,7 @@
       "level": "line",
       "brand": "iRobot",
       "name": "Roomba models with Matter",
+      "kinds": ["vacuum"],
       "models": [
         "Combo 10 Max",
         "Plus 500 Combo",
@@ -6670,7 +6896,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://thesubscriptionguide.com/gear/does-roomba-require-a-subscription/",
+          "checked": "2027-01-02",
+          "note": "iRobot doesn't charge a monthly fee for its app. The exception is a robot from its closed iRobot Select membership"
         }
       },
       "summary": "Home Assistant connects through Matter for the basics, like starting, stopping and choosing rooms. Maps and other settings stay in iRobot's app, which needs its cloud. Update the robot first, because Matter came later.",
@@ -6711,6 +6939,7 @@
       "level": "line",
       "brand": "iRobot",
       "name": "Roomba 600, 900, i, s and j series",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "roomba",
       "verdicts": {
@@ -6741,7 +6970,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://thesubscriptionguide.com/gear/does-roomba-require-a-subscription/",
+          "checked": "2027-01-02",
+          "note": "iRobot doesn't charge a monthly fee for its app. The exception is a robot from its closed iRobot Select membership"
         }
       },
       "summary": "Home Assistant connects directly, and it keeps working without the internet. iRobot's own app needs its cloud. The j7 needs an extra step to get its password.",
@@ -6789,6 +7020,7 @@
       "level": "line",
       "brand": "iRobot",
       "name": "Roomba 105 and 405",
+      "kinds": ["vacuum"],
       "models": [
         "105",
         "405"
@@ -6821,7 +7053,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://thesubscriptionguide.com/gear/does-roomba-require-a-subscription/",
+          "checked": "2027-01-02",
+          "note": "iRobot doesn't charge a monthly fee for its app. The exception is a robot from its closed iRobot Select membership"
         }
       },
       "summary": "The button on the robot works without the internet, but the app doesn't. The community add-on goes through iRobot's cloud. Some other Roombas have Matter or connect directly.",
@@ -6868,6 +7102,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Robot vacuums with Matter",
+      "kinds": ["vacuum"],
       "models": [
         "Omni E25",
         "Omni E28",
@@ -6935,6 +7170,7 @@
       "level": "line",
       "brand": "eufy",
       "name": "Robot vacuums without Matter",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "robovac_mqtt (community: eufy-clean)",
       "verdicts": {
@@ -7013,6 +7249,7 @@
       "level": "line",
       "brand": "Roborock",
       "name": "Robot vacuums",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "roborock",
       "verdicts": {
@@ -7090,6 +7327,7 @@
       "level": "line",
       "brand": "Ecovacs",
       "name": "Deebot robot vacuums",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "ecovacs",
       "verdicts": {
@@ -7151,7 +7389,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Ecovacs's Australian site promises at least three years of updates from launch and lists an end date for each model. No separate promise found for the US.",
+        "updates_source": "https://help.ecovacs.com/au/support/defined-supported-period"
       },
       "alternatives": {
         "ids": [
@@ -7167,6 +7407,7 @@
       "level": "line",
       "brand": "Dreame",
       "name": "Robot vacuums",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "dreame_vacuum (community)",
       "verdicts": {
@@ -7228,7 +7469,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Dreame and didn't find one. No promised end date found."
       },
       "alternatives": {
         "ids": [
@@ -7244,6 +7486,7 @@
       "level": "line",
       "brand": "Shark",
       "name": "Robot vacuums with the SharkClean app",
+      "kinds": ["vacuum"],
       "models": [],
       "ha_integration": "sharkiq",
       "verdicts": {
@@ -7298,7 +7541,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Shark's UK site promises at least three years of security updates from launch and lists end dates by model. No separate promise found for the US.",
+        "updates_source": "https://www.sharkninja.co.uk/psti-compliance.html"
       },
       "alternatives": {
         "ids": [
@@ -7314,6 +7559,7 @@
       "level": "line",
       "brand": "OpenSprinkler",
       "name": "Sprinkler controllers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "opensprinkler (community)",
       "verdicts": {
@@ -7368,7 +7614,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "The software is open source, and new versions are published on GitHub. No promised end date found.",
+        "updates_source": "https://github.com/OpenSprinkler/OpenSprinkler-Firmware/releases"
       }
     },
     {
@@ -7376,6 +7624,7 @@
       "level": "line",
       "brand": "Rain Bird",
       "name": "Controllers with the LNK Wi-Fi module",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "rainbird",
       "verdicts": {
@@ -7430,7 +7679,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Rain Bird says the module gets updates. No security policy or promised end date found.",
+        "updates_source": "https://wifi.rainbird.com/faq_topic/security/"
       }
     },
     {
@@ -7438,6 +7689,7 @@
       "level": "line",
       "brand": "Rachio",
       "name": "Smart sprinkler controllers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "rachio",
       "verdicts": {
@@ -7468,7 +7720,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://rachio.com/rachio-app",
+          "checked": "2027-01-02",
+          "note": "Rachio says its app needs no subscription. A few extras are one-time purchases"
         }
       },
       "summary": "Saved schedules keep running without the internet, but weather skips stop. The app and Home Assistant both go through Rachio's cloud.",
@@ -7496,7 +7750,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Rachio stopped updating its first controller in March 2024, though the app still worked with it. No promised end date found for newer ones.",
+        "updates_source": "https://community.rachio.com/t/gen-1-end-of-life/38956"
       },
       "alternatives": {
         "ids": [
@@ -7511,6 +7767,7 @@
       "level": "line",
       "brand": "Orbit",
       "name": "B-hyve sprinkler controllers and hose timers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "bhyve (community)",
       "verdicts": {
@@ -7566,7 +7823,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Orbit's parent company, Husqvarna Group, has a way to report security problems. No promised end date found.",
+        "updates_source": "https://cybersecurity.husqvarnagroup.com/"
       },
       "alternatives": {
         "ids": [
@@ -7581,6 +7840,7 @@
       "level": "line",
       "brand": "Hunter",
       "name": "Hydrawise sprinkler controllers",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "hydrawise",
       "verdicts": {
@@ -7610,7 +7870,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://www.hunterirrigation.com/support/hydrawise-plans",
+          "checked": "2027-01-02",
+          "note": "The Home Plan is free. A paid plan adds extras such as more weather stations"
         }
       },
       "summary": "The controller can be used by hand, but the app and Home Assistant both go through Hunter's cloud. Commands can take a little while to reach the controller.",
@@ -7633,7 +7895,9 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "Hunter describes how it protects the Hydrawise app and website. No promised end date found.",
+        "updates_source": "https://www.hunterirrigation.com/support/hydrawise-web-and-app-security-statement"
       },
       "alternatives": {
         "ids": [
@@ -7648,6 +7912,7 @@
       "level": "line",
       "brand": "Moen",
       "name": "Flo smart water monitor and shutoff",
+      "kinds": ["water"],
       "models": [],
       "ha_integration": "flo",
       "verdicts": {
@@ -7677,7 +7942,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://solutions.moen.com/Moen_Flo_Shutoff/Get_to_know_your_Product/Is_there_a_monthly_fee%3F",
+          "checked": "2027-01-02",
+          "note": "Moen says there is no monthly fee and every feature is free"
         }
       },
       "summary": "Home Assistant can read water flow and pressure and close the valve, but only through Moen's cloud. If your internet is down, Home Assistant can't shut the water off.",
@@ -7699,7 +7966,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Moen and didn't find one. No promised end date found."
       }
     },
     {
@@ -7707,6 +7975,7 @@
       "level": "line",
       "brand": "Emporia",
       "name": "Vue home energy monitors",
+      "kinds": ["energy"],
       "models": [],
       "ha_integration": "emporia_vue (community)",
       "verdicts": {
@@ -7736,7 +8005,9 @@
         },
         "core_features_need_subscription": {
           "value": false,
-          "note": "No mention of a paid plan found, but no page confirms it"
+          "source": "https://help.emporiaenergy.com/en/articles/9084140-additional-costs",
+          "checked": "2027-01-02",
+          "note": "Emporia says there is no subscription or monthly fee"
         }
       },
       "summary": "The readings go to Emporia's cloud, and the community add-on gets them back from there. With no internet, Home Assistant gets nothing new.",
@@ -7758,7 +8029,8 @@
       },
       "security": {
         "known_attacks": [],
-        "checked": "2026-12-27"
+        "checked": "2026-12-27",
+        "updates": "We looked for an update policy from Emporia and didn't find one. No promised end date found."
       }
     }
   ]
